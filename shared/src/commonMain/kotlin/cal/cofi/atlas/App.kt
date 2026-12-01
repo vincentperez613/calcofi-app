@@ -54,7 +54,6 @@ private enum class PasoId { CAPTURA, PREGUNTA, RESULTADO }
 
 private data class DatosPregunta(
     val stage: Stage,
-    val tallaMm: Double,
     val sesionId: String,
     val mesColecta: Int?,
     val zonaColecta: String?,
@@ -63,7 +62,8 @@ private data class DatosPregunta(
 
 private data class DatosResultado(
     val stage: Stage,
-    val tallaMm: Double,
+    /** La ultima respuesta del interrogatorio; null si no se midio. */
+    val tallaMm: Double?,
     val sesionId: String,
     val mesColecta: Int?,
     val zonaColecta: String?,
@@ -265,9 +265,10 @@ private fun BarraLateral(seccion: Seccion, onSeccion: (Seccion) -> Unit) {
  * — sea de la fase que sea —, asi que toda respuesta tiene donde
  * guardarse. Si el tecnico vuelve a la captura y solo cambia mes o zona,
  * se actualiza esa misma sesion y el interrogatorio sigue donde estaba;
- * si cambia etapa o talla, las preguntas ya no aplican: sesion nueva e
- * interrogatorio desde cero (la vieja queda en el historial como sin
- * terminar, con lo que alcanzo a responderse).
+ * si cambia la etapa, las preguntas ya no aplican (otro orden, otras
+ * aletas): sesion nueva e interrogatorio desde cero (la vieja queda en el
+ * historial como sin terminar, con lo que alcanzo a responderse). La talla
+ * ya no es dato de la captura: se pide al final del interrogatorio.
  *
  * "Nueva captura" es la unica accion que de verdad reinicia: vacia los
  * datos de los pasos siguientes, lo que los desmonta.
@@ -300,17 +301,16 @@ private fun FlujoAnalisis(data: AtlasData, familiaInicial: String? = null) {
                 onCambio = { captura = it },
                 onContinuar = {
                     val etapa = captura.etapa
-                    val talla = captura.tallaMm
-                    if (etapa != null && talla != null) {
+                    if (etapa != null) {
                         val zona = captura.zonaColecta.trim().ifEmpty { null }
                         val previa = datosPregunta
-                        datosPregunta = if (previa != null && previa.stage == etapa && previa.tallaMm == talla) {
+                        datosPregunta = if (previa != null && previa.stage == etapa) {
                             Almacen.actualizarDatosColecta(previa.sesionId, captura.mesColecta, zona)
                             previa.copy(mesColecta = captura.mesColecta, zonaColecta = zona, familyFilter = familiaInicial?.let(::setOf))
                         } else {
-                            val id = Almacen.iniciarSesion(etapa, talla, captura.mesColecta, zona)
+                            val id = Almacen.iniciarSesion(etapa, captura.mesColecta, zona)
                             datosResultado = null
-                            DatosPregunta(etapa, talla, id, captura.mesColecta, zona, familiaInicial?.let(::setOf))
+                            DatosPregunta(etapa, id, captura.mesColecta, zona, familiaInicial?.let(::setOf))
                         }
                         pasoVisible = PasoId.PREGUNTA
                     }
@@ -327,15 +327,14 @@ private fun FlujoAnalisis(data: AtlasData, familiaInicial: String? = null) {
                     PantallaPregunta(
                         data = data,
                         stage = pregunta.stage,
-                        tallaMm = pregunta.tallaMm,
                         sesionId = pregunta.sesionId,
                         mesColecta = pregunta.mesColecta,
                         familyFilter = pregunta.familyFilter,
                         onAtras = { pasoVisible = PasoId.CAPTURA },
-                        onTerminar = { identificacion, observaciones, familias ->
+                        onTerminar = { identificacion, observaciones, familias, talla ->
                             datosResultado = DatosResultado(
                                 stage = pregunta.stage,
-                                tallaMm = pregunta.tallaMm,
+                                tallaMm = talla,
                                 sesionId = pregunta.sesionId,
                                 mesColecta = pregunta.mesColecta,
                                 zonaColecta = pregunta.zonaColecta,

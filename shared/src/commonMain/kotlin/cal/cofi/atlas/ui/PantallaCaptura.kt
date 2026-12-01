@@ -28,10 +28,9 @@ import cal.cofi.atlas.nombreMes
 /**
  * Estado de la pantalla de captura, hoisteado: el dueno vive afuera
  * (por ahora App.kt). PantallaCaptura solo lo lee y pide cambios via
- * [onCambio]; no guarda talla ni etapa por su cuenta.
+ * [onCambio]; no guarda la etapa por su cuenta.
  */
 data class CapturaState(
-    val tallaMm: Double? = null,
     val etapa: Stage? = null,
     /** 1-12, o null si no se sabe. Nunca se rellena con el mes actual. */
     val mesColecta: Int? = null,
@@ -39,12 +38,14 @@ data class CapturaState(
 )
 
 /**
- * Primera pantalla del flujo: no identifica nada, solo fija que datos son
- * comparables (talla + etapa de desarrollo). Cada etapa lleva su nombre del
- * atlas (preflexion, flexion, postflexion) junto al dibujo de la notocorda.
+ * Primera pantalla del flujo: no identifica nada, solo fija la etapa de
+ * desarrollo, que decide que se puede contar y en que orden (ver
+ * ordenDeFases). Cada etapa lleva su nombre del atlas (preflexion, flexion,
+ * postflexion) junto al dibujo de la notocorda.
  *
- * La talla es BL, como en el atlas: longitud notocordal en preflexion y
- * flexion, longitud estandar en postflexion. No es longitud total.
+ * La talla (BL) ya no se pide aca: es la ultima pregunta del interrogatorio.
+ * Pedirla de entrada ponia una medida por delante de los conteos, que son
+ * los que de verdad identifican.
  *
  * Mes y zona de colecta son opcionales y no cambian la identificacion: solo
  * alimentan el riesgo de error por temporada y distribucion del resultado.
@@ -62,19 +63,7 @@ fun PantallaCaptura(
 ) {
     val ancho = LocalAncho.current
     val dimensiones = LocalDimensiones.current
-
-    // Buffer de edicion solo para el texto del campo: Double.toString()
-    // agrega ".0" y el "." final se pierde a mitad de tipear un decimal
-    // (11. -> 12 en vez de 11.7). La verdad de negocio sigue siendo
-    // estado.tallaMm; cada cambio se revalida y se propaga via onCambio.
-    var textoTalla by remember { mutableStateOf(estado.tallaMm?.let(::formatoTalla) ?: "") }
     var mensajeFaltantes by remember { mutableStateOf<String?>(null) }
-
-    // La validez se deriva del texto ACTUAL en cada recomposicion, nunca
-    // del ultimo Double que se llego a parsear — si el tecnico escribe
-    // "12" y despues lo cambia a "dd", estado.tallaMm no puede seguir
-    // siendo 12: se resincroniza a null aca mismo, en cada cambio.
-    val resultadoTalla = validarTalla(textoTalla)
 
     // Discreta a proposito: con pocas familias cargadas el numero es
     // sorprendente y hay que decirlo desde el arranque. Los nombres solo se
@@ -99,27 +88,24 @@ fun PantallaCaptura(
             fontStyle = FontStyle.Italic,
         )
 
-        CampoNumerico(
-            valor = textoTalla,
-            onValorCambia = { texto ->
-                textoTalla = texto
-                val resultado = validarTalla(texto)
-                onCambio(estado.copy(tallaMm = (resultado as? ResultadoValidacion.Valido)?.valor))
-            },
-            etiqueta = "Body length, BL (mm)",
-            mensajeError = explicarTalla(resultadoTalla),
-        )
-        Text(
-            "Notochord length (NL) in preflexion and flexion; standard length (SL) in postflexion.",
-            fontSize = dimensiones.tamanoTextoBase,
-            fontStyle = FontStyle.Italic,
-        )
-
         SelectorEtapa(
             etapa = estado.etapa,
-            onSeleccion = { onCambio(estado.copy(etapa = it)) },
+            onSeleccion = {
+                onCambio(estado.copy(etapa = it))
+                mensajeFaltantes = null
+            },
             ancho = ancho,
             dimensiones = dimensiones,
+        )
+        Text(
+            when (estado.etapa) {
+                null -> "The stage decides what is counted first."
+                Stage.PRF -> "Starts with myomeres (and pectoral-fin rays, if already formed). " +
+                    "Body length is asked at the end."
+                else -> "Starts with fin-ray counts. Myomeres and body length are asked at the end."
+            },
+            fontSize = dimensiones.tamanoTextoBase,
+            fontStyle = FontStyle.Italic,
         )
 
         SelectorMes(
@@ -145,14 +131,10 @@ fun PantallaCaptura(
         BotonPrincipal(
             texto = "Continue",
             onClick = {
-                val faltantes = buildList {
-                    if (resultadoTalla !is ResultadoValidacion.Valido) add("body length")
-                    if (estado.etapa == null) add("developmental stage")
-                }
-                if (faltantes.isEmpty()) {
+                if (estado.etapa != null) {
                     onContinuar()
                 } else {
-                    mensajeFaltantes = "Missing: ${faltantes.joinToString(" and ")}."
+                    mensajeFaltantes = "Missing: developmental stage."
                 }
             },
         )
@@ -161,9 +143,6 @@ fun PantallaCaptura(
         }
     }
 }
-
-private fun formatoTalla(valor: Double): String =
-    if (valor == valor.toLong().toDouble()) valor.toLong().toString() else valor.toString()
 
 /** Sin caracteres de control (texto pegado de otra app) y con un tope razonable. */
 private fun sanitizarZona(entrada: String): String =

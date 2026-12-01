@@ -72,18 +72,27 @@ class AtlasRepository(
 
             return withContext(Dispatchers.Default) {
                 try {
-                    // Las tres rutas son las mismas que usa AtlasLoader.parse
+                    // Las rutas son las mismas que usa AtlasLoader.parse
                     // internamente (Loader.kt): se prelee su contenido con
                     // Res.readBytes (suspend) y se le entrega a parse como un
                     // lookup sincrono, que es lo que su firma espera.
                     val speciesRaw = readFile("data/species.json")
                     val coarseRaw = readFile("data/coarse_filter.json")
                     val figuresRaw = readFile("data/figures.json")
-                    val contents = mapOf(
-                        "data/species.json" to speciesRaw,
-                        "data/coarse_filter.json" to coarseRaw,
-                        "data/figures.json" to figuresRaw,
-                    )
+                    // Opcional (ver AtlasLoader.parse): sin el, no hay pregunta de pigmento.
+                    val pigmentoRaw = try {
+                        readFile("data/pigmento.json")
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        null
+                    }
+                    val contents = buildMap {
+                        put("data/species.json", speciesRaw)
+                        put("data/coarse_filter.json", coarseRaw)
+                        put("data/figures.json", figuresRaw)
+                        pigmentoRaw?.let { put("data/pigmento.json", it) }
+                    }
 
                     val parsed = AtlasLoader.parse { path -> contents.getValue(path) }
 

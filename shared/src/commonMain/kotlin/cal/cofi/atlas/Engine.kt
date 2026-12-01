@@ -21,13 +21,24 @@ import kotlin.math.abs
  * Si [value] y [categorical] son ambos null, significa "no se / no visible",
  * que es una respuesta VALIDA y no debe penalizar a nadie. Un ejemplar dañado
  * es lo normal en campo, no la excepcion.
+ *
+ * [minimo] marca un conteo PARCIAL: la aleta todavia se esta formando
+ * (flexion, o la pectoral de una preflexion) y lo contado es solo "por lo
+ * menos [value]". Contradice unicamente a la especie que no llega a tener
+ * tantos; nunca a la que tiene mas, que es justo la que falta terminar de
+ * formarse. Y no cuenta a favor de nadie: es un filtro, no evidencia.
  */
 data class Observation(
     val character: String,
     val value: Double? = null,
     val categorical: String? = null,
+    val minimo: Boolean = false,
 ) {
-    val isUnknown: Boolean get() = value == null && categorical == null
+    /**
+     * Un parcial de 0 ("todavia no hay radios") no dice nada de la especie:
+     * cuenta como no se, igual que dejar el campo vacio.
+     */
+    val isUnknown: Boolean get() = (value == null && categorical == null) || (minimo && value == 0.0)
 }
 
 /**
@@ -45,8 +56,18 @@ data class Candidate(
      * deciden el orden entre empatados.
      */
     val marginal: List<String> = emptyList(),
+    /**
+     * Lo observado que la ficha no respalda ni contradice: hoy solo regiones
+     * de pigmento que el tecnico marco y el texto del atlas no menciona en
+     * una etapa que si describe (ver PigmentoEtapa). Cuenta en el
+     * denominador del score — baja a la especie frente a la que si lo
+     * menciona — pero NO es una contradiccion: no la saca de
+     * [IdentificationEngine.plausibles]. El texto puede omitir algo; una
+     * omision no es evidencia de ausencia.
+     */
+    val unsupported: List<String> = emptyList(),
 ) {
-    val evaluated: Int get() = supporting.size + contradicting.size
+    val evaluated: Int get() = supporting.size + contradicting.size + unsupported.size
     val score: Double get() = if (evaluated == 0) 0.0 else supporting.size.toDouble() / evaluated
 }
 
@@ -240,6 +261,7 @@ class IdentificationEngine(private val data: AtlasData) {
         val ok = mutableListOf<String>()
         val bad = mutableListOf<String>()
         val marginal = mutableListOf<String>()
+        val sinRespaldo = mutableListOf<String>()
 
         // Sin ventana para esta etapa la talla no dice nada de la especie.
         val ventana = sp.stageSizes[stage.code]
@@ -257,6 +279,19 @@ class IdentificationEngine(private val data: AtlasData) {
         for (o in obs) {
             if (o.isUnknown) continue
 
+            // Pigmento por region: la ficha dice algo distinto en cada etapa.
+            val region = RegionPigmento.deClave(o.character)
+            if (region != null) {
+                if (o.categorical != PIGMENTO_PRESENTE) continue
+                val p = sp.pigmento[stage.code] ?: continue
+                when {
+                    region in p.presentes -> ok.add(o.character)
+                    region in p.ausentes -> bad.add(o.character)
+                    p.completo -> sinRespaldo.add(o.character)
+                }
+                continue
+            }
+
             if (o.categorical != null) {
                 val d = sp.diagnostic[o.character] ?: continue
                 if (d.value == null) continue          // no reportado: no penaliza
@@ -271,16 +306,27 @@ class IdentificationEngine(private val data: AtlasData) {
 
             val r = rangoDe(sp, o.character) ?: continue  // no penaliza
             val v = o.value!!
+            val tol = toleranciaConteo(sp, o.character)
+            if (o.minimo) {
+                // Parcial (ver Observation.minimo): solo DESCARTA, nunca suma
+                // a favor. "Por lo menos 9 radios" es compatible con casi
+                // todo; contarlo como evidencia metia en los empates a las
+                // especies de las que el atlas no da nada mas (en la
+                // simulacion, una pectoral parcial en preflexion empeoraba
+                // el resultado en 375 de 419 ejemplares).
+                if (v > r.max + tol) bad.add(o.character)
+                continue
+            }
             when {
                 r.contains(v, 0.0) -> ok.add(o.character)
-                r.contains(v, toleranciaConteo(sp, o.character)) -> {
+                r.contains(v, tol) -> {
                     ok.add(o.character)
                     marginal.add(o.character)
                 }
                 else -> bad.add(o.character)
             }
         }
-        return Candidate(sp, ok, bad, marginal)
+        return Candidate(sp, ok, bad, marginal, sinRespaldo)
     }
 
     /**
@@ -487,16 +533,32 @@ class IdentificationEngine(private val data: AtlasData) {
  * conserva la disponibilidad que tenia cuando estaba dentro de fin_rays
  * (desde postflexion): tener clase propia permite ajustarla sin tocar las
  * aletas, pero cambiar la etapa es una decision biologica pendiente.
+ *
+ * Los radios de aleta se piden desde la FLEXION, que es cuando dorsal, anal
+ * y caudal empiezan a tenerlos: en flexion son el primer filtro, como en
+ * postflexion. Como ahi suelen estar incompletos, la pregunta deja marcar
+ * el conteo como parcial (ver [Observation.minimo]).
+ *
+ * "pectoral" es clase aparte porque en algunas larvas la pectoral ya tiene
+ * radios en preflexion, antes que cualquier otra aleta: se ofrece desde ahi.
+ *
+ * "late_fins" (pelvica y pinulas) son, en la mayoria de las larvas, lo
+ * ultimo en formarse: se piden desde postflexion. En flexion casi siempre
+ * serian "no se", y con los conteos parciales el pool apenas se achica, asi
+ * que el motor las pediria todas una tras otra (en la simulacion, una
+ * anchoveta en flexion recibia preguntas de pelvica y de pinulas de atun).
+ * SUPUESTO A CONFIRMAR: hay familias con pelvicas tempranas.
  */
 val AVAILABLE_AT_STAGE: Map<Stage, Set<String>> = mapOf(
     Stage.YS to setOf("shape", "myomeres"),
-    Stage.PRF to setOf("shape", "myomeres", "pigment"),
-    Stage.F to setOf("shape", "myomeres", "pigment", "fin_position"),
-    Stage.POF to setOf("shape", "myomeres", "pigment", "fin_position", "fin_rays", "branchiostegals"),
-    Stage.TR to setOf("shape", "myomeres", "pigment", "fin_position", "fin_rays", "branchiostegals",
-        "vertebrae", "gill_rakers"),
-    Stage.JUV to setOf("shape", "pigment", "fin_position", "fin_rays", "branchiostegals",
-        "vertebrae", "gill_rakers"),
+    Stage.PRF to setOf("shape", "myomeres", "pigment", "pectoral"),
+    Stage.F to setOf("shape", "myomeres", "pigment", "fin_position", "fin_rays", "pectoral"),
+    Stage.POF to setOf("shape", "myomeres", "pigment", "fin_position", "fin_rays", "pectoral", "late_fins",
+        "branchiostegals"),
+    Stage.TR to setOf("shape", "myomeres", "pigment", "fin_position", "fin_rays", "pectoral", "late_fins",
+        "branchiostegals", "vertebrae", "gill_rakers"),
+    Stage.JUV to setOf("shape", "pigment", "fin_position", "fin_rays", "pectoral", "late_fins",
+        "branchiostegals", "vertebrae", "gill_rakers"),
 )
 
 /**
@@ -528,15 +590,18 @@ val CHARACTER_CLASS: Map<String, String> = mapOf(
     "Anal rays" to "fin_rays",
     "Dorsal spines" to "fin_rays",
     "Dorsal rays" to "fin_rays",
-    "Pectoral" to "fin_rays",
-    "Pectoral spines" to "fin_rays",
+    // Clase propia: es la unica aleta que se ofrece desde preflexion (ver
+    // AVAILABLE_AT_STAGE).
+    "Pectoral" to "pectoral",
+    "Pectoral spines" to "pectoral",
     // "Pelvic" sigue siendo el numero de RADIOS; la espina de "I,5" viene
-    // aparte en "Pelvic spines" (ver ALETAS).
-    "Pelvic" to "fin_rays",
-    "Pelvic spines" to "fin_rays",
+    // aparte en "Pelvic spines" (ver ALETAS). Clase "late_fins": se forman
+    // despues de la flexion (ver AVAILABLE_AT_STAGE).
+    "Pelvic" to "late_fins",
+    "Pelvic spines" to "late_fins",
     // Pinulas de atunes y afines: aletillas sueltas detras de dorsal y anal.
-    "Dorsal finlets" to "fin_rays",
-    "Anal finlets" to "fin_rays",
+    "Dorsal finlets" to "late_fins",
+    "Anal finlets" to "late_fins",
     "Caudal: Total" to "fin_rays",
     // No son radios de aleta: son los de la membrana bajo la garganta.
     "Branchiostegals" to "branchiostegals",

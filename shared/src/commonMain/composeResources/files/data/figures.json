@@ -2618,6 +2618,91 @@
   "needs_review": true
  },
  {
+  "plate": "p93.webp",
+  "box": [
+   254,
+   177,
+   967,
+   294
+  ],
+  "size_mm": 5.2,
+  "size_label": "5.2 mm",
+  "stage": "Y-S",
+  "stage_source": "caption",
+  "species": "Albula sp.",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p93.webp",
+  "box": [
+   224,
+   373,
+   992,
+   490
+  ],
+  "size_mm": 10.6,
+  "size_label": "10.6 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Albula sp.",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p93.webp",
+  "box": [
+   192,
+   571,
+   1026,
+   685
+  ],
+  "size_mm": 23.6,
+  "size_label": "23.6 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Albula sp.",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p93.webp",
+  "box": [
+   140,
+   765,
+   1072,
+   892
+  ],
+  "size_mm": 33.4,
+  "size_label": "33.4 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Albula sp.",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p93.webp",
+  "box": [
+   114,
+   988,
+   1098,
+   1206
+  ],
+  "size_mm": 34.2,
+  "size_label": "34.2 mm",
+  "stage": "Tr",
+  "stage_source": "caption",
+  "species": "Albula sp.",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p97.webp",
   "box": [
    168,
@@ -2629,8 +2714,8 @@
   "size_label": "22.0 mm",
   "stage": null,
   "stage_source": null,
-  "species": "Early larva",
-  "caption_taxon": "Early larva",
+  "species": "Leptocephalus giganteus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -2663,8 +2748,8 @@
   "size_label": "22.0 mm",
   "stage": null,
   "stage_source": null,
-  "species": "Early larva",
-  "caption_taxon": "Early larva",
+  "species": "Leptocephalus giganteus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -4063,6 +4148,40 @@
   "needs_review": true
  },
  {
+  "plate": "p155.webp",
+  "box": [
+   124,
+   259,
+   1089,
+   701
+  ],
+  "size_mm": 246.0,
+  "size_label": "246 mm",
+  "stage": null,
+  "stage_source": null,
+  "species": "Thalassenchelys coheni",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p155.webp",
+  "box": [
+   400,
+   799,
+   755,
+   1143
+  ],
+  "size_mm": null,
+  "size_label": null,
+  "stage": null,
+  "stage_source": null,
+  "species": "Thalassenchelys coheni",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p156.webp",
   "box": [
    85,
@@ -4174,8 +4293,8 @@
   ],
   "size_mm": 10.4,
   "size_label": "10.4 mm",
-  "stage": null,
-  "stage_source": null,
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Saccopharynx lavenbergi",
   "caption_taxon": null,
   "uncertain": false,
@@ -4242,8 +4361,8 @@
   ],
   "size_mm": 10.4,
   "size_label": "10.4 mm",
-  "stage": null,
-  "stage_source": null,
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Saccopharynx lavenbergi",
   "caption_taxon": null,
   "uncertain": false,
@@ -4737,8 +4856,93 @@
   "size_label": "11.7 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "A. compressa",
+  "species": "Anchoa compressa",
   "caption_taxon": "A. compressa",
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p191.webp",
+  "box": [
+   941,
+   141,
+   1116,
+   428
+  ],
+  "size_mm": 0.48,
+  "size_label": "0.48-0.63 mm",
+  "stage": "Egg",
+  "stage_source": "caption",
+  "species": "Anchoa delicatissima",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p191.webp",
+  "box": [
+   110,
+   159,
+   701,
+   310
+  ],
+  "size_mm": 2.2,
+  "size_label": "2.2 mm",
+  "stage": "Y-S",
+  "stage_source": "caption",
+  "species": "Anchoa sp.",
+  "caption_taxon": "Anchoa sp.",
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p191.webp",
+  "box": [
+   110,
+   413,
+   787,
+   552
+  ],
+  "size_mm": 3.1,
+  "size_label": "3.1 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Anchoa sp.",
+  "caption_taxon": "Anchoa sp.",
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p191.webp",
+  "box": [
+   108,
+   655,
+   955,
+   832
+  ],
+  "size_mm": 9.0,
+  "size_label": "9.0 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Anchoa delicatissima",
+  "caption_taxon": "A. delicatissima",
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p191.webp",
+  "box": [
+   109,
+   942,
+   1113,
+   1175
+  ],
+  "size_mm": 15.5,
+  "size_label": "15.5 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Anchoa delicatissima",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -4805,8 +5009,8 @@
   "size_label": "0.65-0.82 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Engraulis mordax",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -4856,8 +5060,8 @@
   "size_label": "0.65-0.82 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Engraulis mordax",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -5009,8 +5213,8 @@
   "size_label": "9.1 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Late preflexion",
-  "caption_taxon": "Late preflexion",
+  "species": "Dolicholagus longirostris",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -5117,6 +5321,125 @@
   "needs_review": true
  },
  {
+  "plate": "p209.webp",
+  "box": [
+   859,
+   137,
+   1110,
+   389
+  ],
+  "size_mm": 0.96,
+  "size_label": "0.96 mm",
+  "stage": "Egg",
+  "stage_source": "caption",
+  "species": "Bathylagoides nigrigenys",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p209.webp",
+  "box": [
+   101,
+   148,
+   756,
+   257
+  ],
+  "size_mm": 2.8,
+  "size_label": "2.8 mm",
+  "stage": "Y-S",
+  "stage_source": "caption",
+  "species": "Bathylagoides nigrigenys",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p209.webp",
+  "box": [
+   101,
+   296,
+   829,
+   416
+  ],
+  "size_mm": 4.5,
+  "size_label": "4.5 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Bathylagoides nigrigenys",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p209.webp",
+  "box": [
+   100,
+   465,
+   332,
+   593
+  ],
+  "size_mm": 8.7,
+  "size_label": "8.7 mm",
+  "stage": null,
+  "stage_source": null,
+  "species": "Bathylagoides nigrigenys",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p209.webp",
+  "box": [
+   100,
+   598,
+   967,
+   800
+  ],
+  "size_mm": 21.8,
+  "size_label": "21.8 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Bathylagoides nigrigenys",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p209.webp",
+  "box": [
+   100,
+   837,
+   425,
+   986
+  ],
+  "size_mm": 21.8,
+  "size_label": "21.8 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Bathylagoides nigrigenys",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p209.webp",
+  "box": [
+   96,
+   962,
+   1097,
+   1224
+  ],
+  "size_mm": 27.0,
+  "size_label": "27.0 mm",
+  "stage": "Juv",
+  "stage_source": "caption",
+  "species": "Bathylagoides nigrigenys",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p211.webp",
   "box": [
    102,
@@ -5194,8 +5517,8 @@
   ],
   "size_mm": 5.6,
   "size_label": "5.6mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Bathylagus pacificus",
   "caption_taxon": null,
   "uncertain": false,
@@ -5695,6 +6018,108 @@
   "needs_review": true
  },
  {
+  "plate": "p227.webp",
+  "box": [
+   882,
+   127,
+   1112,
+   361
+  ],
+  "size_mm": 1.5,
+  "size_label": "1.5 mm",
+  "stage": "Egg",
+  "stage_source": "caption",
+  "species": "Nansenia crassa",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p227.webp",
+  "box": [
+   99,
+   147,
+   754,
+   276
+  ],
+  "size_mm": 3.6,
+  "size_label": "3.6 mm",
+  "stage": "Y-S",
+  "stage_source": "caption",
+  "species": "Nansenia crassa",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p227.webp",
+  "box": [
+   99,
+   312,
+   888,
+   464
+  ],
+  "size_mm": 6.0,
+  "size_label": "6.0 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Nansenia crassa",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p227.webp",
+  "box": [
+   101,
+   505,
+   940,
+   680
+  ],
+  "size_mm": 8.5,
+  "size_label": "8.5 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Nansenia crassa",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p227.webp",
+  "box": [
+   99,
+   712,
+   1027,
+   960
+  ],
+  "size_mm": 14.5,
+  "size_label": "14.5 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Nansenia crassa",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p227.webp",
+  "box": [
+   97,
+   976,
+   1104,
+   1260
+  ],
+  "size_mm": 18.8,
+  "size_label": "18.8 mm",
+  "stage": "Tr",
+  "stage_source": "caption",
+  "species": "Nansenia crassa",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p231.webp",
   "box": [
    173,
@@ -5959,8 +6384,8 @@
   ],
   "size_mm": 15.0,
   "size_label": "15 mm",
-  "stage": "PoF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Holtbyrnia latifrons",
   "caption_taxon": null,
   "uncertain": false,
@@ -6013,6 +6438,74 @@
   "stage": null,
   "stage_source": null,
   "species": "Sagamichthys abei",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p255.webp",
+  "box": [
+   204,
+   161,
+   1002,
+   282
+  ],
+  "size_mm": 5.2,
+  "size_label": "5.2 mm",
+  "stage": "Y-S",
+  "stage_source": "caption",
+  "species": "Hypomesus pretiosus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p255.webp",
+  "box": [
+   177,
+   418,
+   1030,
+   540
+  ],
+  "size_mm": 8.3,
+  "size_label": "8.3 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Hypomesus pretiosus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p255.webp",
+  "box": [
+   143,
+   647,
+   1065,
+   899
+  ],
+  "size_mm": 11.2,
+  "size_label": "11.2 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Hypomesus pretiosus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p255.webp",
+  "box": [
+   102,
+   962,
+   1105,
+   1136
+  ],
+  "size_mm": 15.2,
+  "size_label": "15.2 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Hypomesus pretiosus",
   "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
@@ -6080,8 +6573,8 @@
   "size_label": "5.8 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Late preflexion",
-  "caption_taxon": "Late preflexion",
+  "species": "Cyclothone acclinidens",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -6097,8 +6590,8 @@
   "size_label": "5.8 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Late preflexion",
-  "caption_taxon": "Late preflexion",
+  "species": "Cyclothone acclinidens",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -6165,8 +6658,8 @@
   "size_label": "7.5 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "Ozawa and",
-  "caption_taxon": "Ozawa and",
+  "species": null,
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -6386,8 +6879,8 @@
   "size_label": "48.1 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "The fine",
-  "caption_taxon": "The fine",
+  "species": "Diplophos proximus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -6471,8 +6964,8 @@
   "size_label": "43.0 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "The fine",
-  "caption_taxon": "The fine",
+  "species": "Diplophos taenia",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -6556,8 +7049,8 @@
   "size_label": "3.5 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Tucker trawl",
-  "caption_taxon": "Tucker trawl",
+  "species": "Sigmops ebelingi",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -6607,8 +7100,8 @@
   "size_label": "3.5 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Tucker trawl",
-  "caption_taxon": "Tucker trawl",
+  "species": "Sigmops ebelingi",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -6641,8 +7134,8 @@
   "size_label": "4.7mm",
   "stage": "F",
   "stage_source": "caption",
-  "species": "Tucker trawl",
-  "caption_taxon": "Tucker trawl",
+  "species": "Sigmops elongatus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -6877,8 +7370,8 @@
   ],
   "size_mm": 4.5,
   "size_label": "4.5 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Danaphos oculatus",
   "caption_taxon": null,
   "uncertain": false,
@@ -6928,8 +7421,8 @@
   ],
   "size_mm": 16.5,
   "size_label": "16.5 mm",
-  "stage": "Tr",
-  "stage_source": "baja",
+  "stage": "PoF",
+  "stage_source": "caption",
   "species": "Danaphos oculatus",
   "caption_taxon": null,
   "uncertain": false,
@@ -7015,8 +7508,8 @@
   "size_label": "4.1 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Tucker trawl",
-  "caption_taxon": "Tucker trawl",
+  "species": "Valenciennellus tripunctulatus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -7083,8 +7576,8 @@
   "size_label": "4.1 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Tucker trawl",
-  "caption_taxon": "Tucker trawl",
+  "species": "Valenciennellus tripunctulatus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -7098,8 +7591,8 @@
   ],
   "size_mm": 4.1,
   "size_label": "4.1 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Ichthyococcus irregularis",
   "caption_taxon": null,
   "uncertain": false,
@@ -7184,7 +7677,7 @@
   "size_mm": 13.1,
   "size_label": "13.1 mm",
   "stage": "PoF",
-  "stage_source": "media",
+  "stage_source": "caption",
   "species": "Vinciguerria lucetia",
   "caption_taxon": null,
   "uncertain": false,
@@ -7201,7 +7694,7 @@
   "size_mm": 15.0,
   "size_label": "15.0 mm",
   "stage": "Tr",
-  "stage_source": "baja",
+  "stage_source": "caption",
   "species": "Vinciguerria lucetia",
   "caption_taxon": null,
   "uncertain": false,
@@ -7236,8 +7729,8 @@
   "size_label": "0.8 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Ahlstrom and",
-  "caption_taxon": "Ahlstrom and",
+  "species": "Vinciguerria poweriae",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -7304,8 +7797,8 @@
   "size_label": "22.9 mm",
   "stage": "Tr",
   "stage_source": "caption",
-  "species": "Ahlstrom and",
-  "caption_taxon": "Ahlstrom and",
+  "species": "Vinciguerria poweriae",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -7338,8 +7831,8 @@
   "size_label": "5.7 mm",
   "stage": "F",
   "stage_source": "caption",
-  "species": "Tucker trawl",
-  "caption_taxon": "Tucker trawl",
+  "species": "Woodsia nonsuchae",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -7389,8 +7882,8 @@
   "size_label": "2.9mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Matarese and",
-  "caption_taxon": "Matarese and",
+  "species": "Chauliodus macouni",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -7423,8 +7916,8 @@
   "size_label": "45.2 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "Kawaguchi and",
-  "caption_taxon": "Kawaguchi and",
+  "species": "Chauliodus macouni",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -7440,8 +7933,8 @@
   "size_label": "2.9 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Matarese and",
-  "caption_taxon": "Matarese and",
+  "species": "Chauliodus macouni",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -7474,8 +7967,8 @@
   "size_label": "0.9mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Matarese and",
-  "caption_taxon": "Matarese and",
+  "species": "Stomias atriventer",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -7508,8 +8001,8 @@
   "size_label": "22.2 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "Kawaguchi and",
-  "caption_taxon": "Kawaguchi and",
+  "species": "Stomias atriventer",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -7659,8 +8152,8 @@
   ],
   "size_mm": 3.0,
   "size_label": "3.0mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Bathophilus filifer",
   "caption_taxon": null,
   "uncertain": false,
@@ -7710,8 +8203,8 @@
   ],
   "size_mm": 3.0,
   "size_label": "3.0 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Bathophilus filifer",
   "caption_taxon": null,
   "uncertain": false,
@@ -7865,8 +8358,59 @@
   "size_label": "49.4 mm",
   "stage": "Tr",
   "stage_source": "caption",
-  "species": "Kawaguchi and",
-  "caption_taxon": "Kawaguchi and",
+  "species": "Tactostoma macropus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p335.webp",
+  "box": [
+   253,
+   181,
+   969,
+   311
+  ],
+  "size_mm": 9.0,
+  "size_label": "9.0 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Aristostomias scintillans",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p335.webp",
+  "box": [
+   190,
+   456,
+   1029,
+   657
+  ],
+  "size_mm": 16.2,
+  "size_label": "16.2 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Aristostomias scintillans",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p335.webp",
+  "box": [
+   120,
+   822,
+   1096,
+   1193
+  ],
+  "size_mm": 34.7,
+  "size_label": "34.7 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Aristostomias scintillans",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -8517,6 +9061,74 @@
   "needs_review": true
  },
  {
+  "plate": "p369.webp",
+  "box": [
+   239,
+   177,
+   963,
+   317
+  ],
+  "size_mm": 3.7,
+  "size_label": "3.7 mm",
+  "stage": "Y-S",
+  "stage_source": "caption",
+  "species": "Lestidiops neles",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p369.webp",
+  "box": [
+   203,
+   445,
+   992,
+   560
+  ],
+  "size_mm": 10.1,
+  "size_label": "10.1 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Lestidiops neles",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p369.webp",
+  "box": [
+   177,
+   714,
+   1017,
+   870
+  ],
+  "size_mm": 17.6,
+  "size_label": "17.6 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Lestidiops neles",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p369.webp",
+  "box": [
+   99,
+   975,
+   1092,
+   1135
+  ],
+  "size_mm": 78.0,
+  "size_label": "78 mm",
+  "stage": "Juv",
+  "stage_source": "caption",
+  "species": "Lestidiops neles",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p371.webp",
   "box": [
    209,
@@ -8885,8 +9497,8 @@
   "size_label": "21.5 mm",
   "stage": "Tr",
   "stage_source": "caption",
-  "species": "Berry and",
-  "caption_taxon": "Berry and",
+  "species": "Sudis atrox",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -9027,6 +9639,91 @@
   "needs_review": true
  },
  {
+  "plate": "p393.webp",
+  "box": [
+   118,
+   130,
+   757,
+   328
+  ],
+  "size_mm": 5.2,
+  "size_label": "5.2 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Alepisaurus ferox",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p393.webp",
+  "box": [
+   400,
+   290,
+   1104,
+   494
+  ],
+  "size_mm": 6.4,
+  "size_label": "6.4 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Alepisaurus ferox",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p393.webp",
+  "box": [
+   115,
+   508,
+   891,
+   692
+  ],
+  "size_mm": 8.4,
+  "size_label": "8.4 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Alepisaurus ferox",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p393.webp",
+  "box": [
+   262,
+   695,
+   1098,
+   957
+  ],
+  "size_mm": 10.0,
+  "size_label": "10.0 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Alepisaurus ferox",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p393.webp",
+  "box": [
+   113,
+   998,
+   1056,
+   1293
+  ],
+  "size_mm": 20.5,
+  "size_label": "20.5 mm",
+  "stage": "Tr",
+  "stage_source": "caption",
+  "species": "Alepisaurus ferox",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p397.webp",
   "box": [
    245,
@@ -9072,8 +9769,8 @@
   "size_label": "13.9 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "Butler and",
-  "caption_taxon": "Butler and",
+  "species": "Scopelengys tristis",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -9225,8 +9922,8 @@
   "size_label": "6.8 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "Myctophum larvae",
-  "caption_taxon": "Myctophum larvae",
+  "species": "M. asperum",
+  "caption_taxon": "M. asperum",
   "uncertain": false,
   "needs_review": true
  },
@@ -9537,6 +10234,108 @@
   "needs_review": true
  },
  {
+  "plate": "p421.webp",
+  "box": [
+   147,
+   152,
+   632,
+   271
+  ],
+  "size_mm": 3.7,
+  "size_label": "3.7 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Lampanyctus parvicauda",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p421.webp",
+  "box": [
+   550,
+   253,
+   1080,
+   400
+  ],
+  "size_mm": 4.2,
+  "size_label": "4.2 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Lampanyctus parvicauda",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p421.webp",
+  "box": [
+   130,
+   405,
+   714,
+   590
+  ],
+  "size_mm": 5.7,
+  "size_label": "5.7 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Lampanyctus parvicauda",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p421.webp",
+  "box": [
+   465,
+   584,
+   1092,
+   764
+  ],
+  "size_mm": 7.5,
+  "size_label": "7.5 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Lampanyctus parvicauda",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p421.webp",
+  "box": [
+   109,
+   799,
+   768,
+   1010
+  ],
+  "size_mm": 15.0,
+  "size_label": "15.0 mm",
+  "stage": "Tr",
+  "stage_source": "caption",
+  "species": "Lampanyctus parvicauda",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p421.webp",
+  "box": [
+   329,
+   1009,
+   1108,
+   1222
+  ],
+  "size_mm": 25.0,
+  "size_label": "25.0 mm",
+  "stage": "Juv",
+  "stage_source": "caption",
+  "species": "Lampanyctus parvicauda",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p423.webp",
   "box": [
    248,
@@ -9583,6 +10382,57 @@
   "stage": "PrF",
   "stage_source": "caption",
   "species": null,
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p425.webp",
+  "box": [
+   248,
+   150,
+   973,
+   376
+  ],
+  "size_mm": 3.8,
+  "size_label": "3.8 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Lampanyctus tenuiformis",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p425.webp",
+  "box": [
+   179,
+   470,
+   1040,
+   813
+  ],
+  "size_mm": 4.7,
+  "size_label": "4.7 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Lampanyctus tenuiformis",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p425.webp",
+  "box": [
+   107,
+   872,
+   1107,
+   1232
+  ],
+  "size_mm": 7.1,
+  "size_label": "7.1 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Lampanyctus tenuiformis",
   "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
@@ -9854,8 +10704,8 @@
   "size_label": "14.4 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Parvilux ingens",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -10166,6 +11016,125 @@
   "needs_review": true
  },
  {
+  "plate": "p453.webp",
+  "box": [
+   113,
+   128,
+   572,
+   237
+  ],
+  "size_mm": 2.7,
+  "size_label": "2.7 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Benthosema panamense",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p453.webp",
+  "box": [
+   309,
+   206,
+   827,
+   361
+  ],
+  "size_mm": 4.7,
+  "size_label": "4.7 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Benthosema panamense",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p453.webp",
+  "box": [
+   537,
+   339,
+   1108,
+   511
+  ],
+  "size_mm": 5.2,
+  "size_label": "5.2 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Benthosema panamense",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p453.webp",
+  "box": [
+   108,
+   481,
+   743,
+   680
+  ],
+  "size_mm": 7.7,
+  "size_label": "7.7 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Benthosema panamense",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p453.webp",
+  "box": [
+   432,
+   631,
+   1104,
+   857
+  ],
+  "size_mm": 8.2,
+  "size_label": "8.2 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Benthosema panamense",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p453.webp",
+  "box": [
+   106,
+   815,
+   831,
+   1084
+  ],
+  "size_mm": 9.7,
+  "size_label": "9.7 mm",
+  "stage": "Tr",
+  "stage_source": "caption",
+  "species": "Benthosema panamense",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p453.webp",
+  "box": [
+   317,
+   1029,
+   1104,
+   1299
+  ],
+  "size_mm": 11.8,
+  "size_label": "11.8 mm",
+  "stage": "Juv",
+  "stage_source": "caption",
+  "species": "Benthosema panamense",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p455.webp",
   "box": [
    110,
@@ -10364,8 +11333,8 @@
   "size_label": "9.9mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Electrona risso",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -10500,8 +11469,8 @@
   "size_label": "8.9mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Hygophum proximum",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -10568,8 +11537,8 @@
   "size_label": "16.0 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Hygophum reinhardtii",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -10585,8 +11554,8 @@
   "size_label": "24.5 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Loweina rara",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -10620,6 +11589,108 @@
   "stage": "PrF",
   "stage_source": "caption",
   "species": "Myctophum nitidulum",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p479.webp",
+  "box": [
+   101,
+   132,
+   728,
+   252
+  ],
+  "size_mm": 4.1,
+  "size_label": "4.1 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Protomyctophum crockeri",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p479.webp",
+  "box": [
+   417,
+   240,
+   1112,
+   372
+  ],
+  "size_mm": 7.6,
+  "size_label": "7.6 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Protomyctophum crockeri",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p479.webp",
+  "box": [
+   100,
+   376,
+   875,
+   543
+  ],
+  "size_mm": 12.4,
+  "size_label": "12.4 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Protomyctophum crockeri",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p479.webp",
+  "box": [
+   277,
+   532,
+   1109,
+   746
+  ],
+  "size_mm": 16.6,
+  "size_label": "16.6 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Protomyctophum crockeri",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p479.webp",
+  "box": [
+   99,
+   738,
+   963,
+   995
+  ],
+  "size_mm": 15.5,
+  "size_label": "15.5 mm",
+  "stage": "Tr",
+  "stage_source": "caption",
+  "species": "Protomyctophum crockeri",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p479.webp",
+  "box": [
+   221,
+   953,
+   1108,
+   1299
+  ],
+  "size_mm": 17.8,
+  "size_label": "17.8 mm",
+  "stage": "Juv",
+  "stage_source": "caption",
+  "species": "Protomyctophum crockeri",
   "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
@@ -10704,8 +11775,8 @@
   "size_label": "23.6 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Symbolophorus californiensis",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -10789,8 +11860,8 @@
   "size_label": "21.6 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Tarletonbeania crenularis",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -10838,7 +11909,7 @@
   ],
   "size_mm": 2.2,
   "size_label": "2.2 mm",
-  "stage": "PrF",
+  "stage": "Y-S",
   "stage_source": "caption",
   "species": "Bregmaceros sp.",
   "caption_taxon": null,
@@ -11076,8 +12147,8 @@
   ],
   "size_mm": 5.4,
   "size_label": "5.4 mm",
-  "stage": null,
-  "stage_source": null,
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Mesobius berryi",
   "caption_taxon": null,
   "uncertain": false,
@@ -11110,8 +12181,8 @@
   ],
   "size_mm": 5.4,
   "size_label": "5.4 mm",
-  "stage": null,
-  "stage_source": null,
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Mesobius berryi",
   "caption_taxon": null,
   "uncertain": false,
@@ -11416,8 +12487,8 @@
   ],
   "size_mm": 5.0,
   "size_label": "5.0mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Chilara taylori",
   "caption_taxon": null,
   "uncertain": false,
@@ -11450,8 +12521,8 @@
   ],
   "size_mm": 4.8,
   "size_label": "4.8mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Chilara taylori",
   "caption_taxon": null,
   "uncertain": false,
@@ -11552,8 +12623,8 @@
   ],
   "size_mm": 3.2,
   "size_label": "3.2 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Lepophidium negropinna",
   "caption_taxon": null,
   "uncertain": false,
@@ -11826,8 +12897,8 @@
   "size_label": "56.0 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Jordan and",
-  "caption_taxon": "Jordan and",
+  "species": "Spectrunculus grandis (?)",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -11858,8 +12929,8 @@
   ],
   "size_mm": 3.5,
   "size_label": "3.5 mm",
-  "stage": null,
-  "stage_source": null,
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Echiodon exsilium",
   "caption_taxon": null,
   "uncertain": false,
@@ -11875,8 +12946,8 @@
   ],
   "size_mm": 3.5,
   "size_label": "3.5 mm",
-  "stage": null,
-  "stage_source": null,
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Echiodon exsilium",
   "caption_taxon": null,
   "uncertain": false,
@@ -12098,8 +13169,8 @@
   "size_label": "31.2 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Pigment not",
-  "caption_taxon": "Pigment not",
+  "species": "Oligopus diagrammus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -12183,8 +13254,8 @@
   "size_label": "10.0 mm",
   "stage": null,
   "stage_source": null,
-  "species": "Representative larvae",
-  "caption_taxon": "Representative larvae",
+  "species": null,
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -12200,8 +13271,8 @@
   "size_label": "5.1 mm",
   "stage": "F",
   "stage_source": "caption",
-  "species": "Early flexion",
-  "caption_taxon": "Early flexion",
+  "species": "Lophiodes caulinaris",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -12455,8 +13526,8 @@
   "size_label": "17.3 mm",
   "stage": "Tr",
   "stage_source": "baja",
-  "species": "The caudal",
-  "caption_taxon": "The caudal",
+  "species": "Dolopichthys spp.",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -12659,8 +13730,8 @@
   "size_label": "13.0 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Allen and",
-  "caption_taxon": "Allen and",
+  "species": null,
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -12812,8 +13883,8 @@
   "size_label": "3.9 mm",
   "stage": "PrF",
   "stage_source": "media",
-  "species": "Recently hatched",
-  "caption_taxon": "Recently hatched",
+  "species": "Gobiesox rhessodon",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -12829,8 +13900,8 @@
   "size_label": "2.8mm",
   "stage": "PrF",
   "stage_source": "media",
-  "species": "Recently hatched",
-  "caption_taxon": "Recently hatched",
+  "species": "Rimicola eigenmanni",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -12897,8 +13968,8 @@
   "size_label": "2.8 mm",
   "stage": "PrF",
   "stage_source": "media",
-  "species": "Recently hatched",
-  "caption_taxon": "Recently hatched",
+  "species": "Rimicola eigenmanni",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -12982,8 +14053,8 @@
   "size_label": "36.6 mm",
   "stage": "Tr",
   "stage_source": "caption",
-  "species": "Scales are",
-  "caption_taxon": "Scales are",
+  "species": "Atherinella eriarcha",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -13135,8 +14206,8 @@
   "size_label": "21.6 mm",
   "stage": "Tr",
   "stage_source": "caption",
-  "species": "Larvae reared",
-  "caption_taxon": "Larvae reared",
+  "species": "Atherinopsis californiensis",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -13322,8 +14393,8 @@
   "size_label": "1.9 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Matarese and",
-  "caption_taxon": "Matarese and",
+  "species": "Cololabis saira",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -13390,8 +14461,8 @@
   "size_label": "1.9 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Matarese and",
-  "caption_taxon": "Matarese and",
+  "species": "Cololabis saira",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -13832,8 +14903,8 @@
   "size_label": "4.5 mm",
   "stage": "Y-S",
   "stage_source": "caption",
-  "species": "Hubbs and",
-  "caption_taxon": "Hubbs and",
+  "species": "Cheilopogon pinnatibarbatus californicus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -13898,8 +14969,8 @@
   ],
   "size_mm": 2.2,
   "size_label": "2.2 mm",
-  "stage": null,
-  "stage_source": null,
+  "stage": "Egg",
+  "stage_source": "caption",
   "species": "Exocoetus volitans",
   "caption_taxon": null,
   "uncertain": false,
@@ -13949,8 +15020,8 @@
   ],
   "size_mm": 3.9,
   "size_label": "3.9 mm",
-  "stage": null,
-  "stage_source": null,
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Fodiator acutus rostratus",
   "caption_taxon": null,
   "uncertain": false,
@@ -14119,8 +15190,8 @@
   ],
   "size_mm": 3.5,
   "size_label": "3.5 mm",
-  "stage": null,
-  "stage_source": null,
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": null,
   "caption_taxon": null,
   "uncertain": false,
@@ -14240,8 +15311,8 @@
   "size_label": "2.7-2.9 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Matarese and",
-  "caption_taxon": "Matarese and",
+  "species": "Trachipterus altivelis",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -14360,6 +15431,57 @@
   "stage": "PrF",
   "stage_source": "caption",
   "species": "Diretmus argenteus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p698.webp",
+  "box": [
+   185,
+   154,
+   667,
+   421
+  ],
+  "size_mm": 4.0,
+  "size_label": "4.0 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Anoplogaster cornuta",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p698.webp",
+  "box": [
+   559,
+   365,
+   1076,
+   858
+  ],
+  "size_mm": 4.3,
+  "size_label": "4.3 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Anoplogaster cornuta",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p698.webp",
+  "box": [
+   146,
+   729,
+   701,
+   1242
+  ],
+  "size_mm": 6.0,
+  "size_label": "6.0 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Anoplogaster cornuta",
   "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
@@ -14603,6 +15725,74 @@
   "needs_review": true
  },
  {
+  "plate": "p716.webp",
+  "box": [
+   180,
+   140,
+   827,
+   310
+  ],
+  "size_mm": 3.0,
+  "size_label": "3.0 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Melamphaes sp.",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p716.webp",
+  "box": [
+   368,
+   307,
+   1117,
+   569
+  ],
+  "size_mm": 4.7,
+  "size_label": "4.7 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Melamphaes sp.",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p716.webp",
+  "box": [
+   139,
+   574,
+   1001,
+   839
+  ],
+  "size_mm": 7.1,
+  "size_label": "7.1 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Melamphaes sp.",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p716.webp",
+  "box": [
+   111,
+   809,
+   1105,
+   1300
+  ],
+  "size_mm": 13.2,
+  "size_label": "13.2 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Melamphaes sp.",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p718.webp",
   "box": [
    111,
@@ -14665,8 +15855,8 @@
   "size_label": "28.4 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Ebeling and",
-  "caption_taxon": "Ebeling and",
+  "species": "Scopelogadus bispinosus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -14765,8 +15955,8 @@
   ],
   "size_mm": 6.5,
   "size_label": "6.5 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Eutaeniophorus festivus",
   "caption_taxon": null,
   "uncertain": false,
@@ -14884,8 +16074,8 @@
   ],
   "size_mm": 4.0,
   "size_label": "4.0mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Fistularia corneta",
   "caption_taxon": null,
   "uncertain": false,
@@ -14952,8 +16142,8 @@
   ],
   "size_mm": 2.6,
   "size_label": "2.6mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Macroramphosus gracilis",
   "caption_taxon": null,
   "uncertain": false,
@@ -15005,8 +16195,8 @@
   "size_label": "7.5 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "The enlarged",
-  "caption_taxon": "The enlarged",
+  "species": "Macroramphosus gracilis",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -15175,8 +16365,8 @@
   "size_label": "3.9mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Early preflexion",
-  "caption_taxon": "Early preflexion",
+  "species": "Sebastes chlorostictus",
+  "caption_taxon": "Sebastes chlorostictus",
   "uncertain": false,
   "needs_review": true
  },
@@ -15192,8 +16382,8 @@
   "size_label": "4.4 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Early preflexion",
-  "caption_taxon": "Early preflexion",
+  "species": "Sebastes chlorostictus",
+  "caption_taxon": "Sebastes chlorostictus",
   "uncertain": false,
   "needs_review": true
  },
@@ -15413,8 +16603,8 @@
   "size_label": "7.1 mm",
   "stage": "F",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Sebastes constellatus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -15549,8 +16739,8 @@
   "size_label": "5.8 mm",
   "stage": null,
   "stage_source": null,
-  "species": "Newborn larva",
-  "caption_taxon": "Newborn larva",
+  "species": null,
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -15685,8 +16875,8 @@
   "size_label": "4.1 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Sebastes melanostomus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -15940,8 +17130,8 @@
   "size_label": "7.6mm",
   "stage": "F",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Sebastes rufus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -15974,8 +17164,8 @@
   "size_label": "5.0 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Sebastes serranoides",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -15991,8 +17181,8 @@
   "size_label": "5.6 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Sebastes serranoides",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -16008,8 +17198,8 @@
   "size_label": "5.8 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Moser and",
-  "caption_taxon": "Moser and",
+  "species": "Sebastes serranoides",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -16025,8 +17215,8 @@
   "size_label": "5.0 mm",
   "stage": "F",
   "stage_source": "caption",
-  "species": "Late flexion",
-  "caption_taxon": "Late flexion",
+  "species": "Pontinus sierra",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -16057,8 +17247,8 @@
   ],
   "size_mm": 2.1,
   "size_label": "2.1 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Scorpaena guttata",
   "caption_taxon": null,
   "uncertain": false,
@@ -16125,8 +17315,8 @@
   ],
   "size_mm": 3.0,
   "size_label": "3.0 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Sebastolobus altivelis",
   "caption_taxon": null,
   "uncertain": false,
@@ -16195,8 +17385,8 @@
   "size_label": "8.8mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Kendall and",
-  "caption_taxon": "Kendall and",
+  "species": "Anoplopoma fimbria",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -16263,8 +17453,8 @@
   "size_label": "33.0 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Ahlstrom and",
-  "caption_taxon": "Ahlstrom and",
+  "species": "Anoplopoma fimbria",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -16346,8 +17536,8 @@
   ],
   "size_mm": 4.5,
   "size_label": "4.5 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Oxylebius pictus",
   "caption_taxon": null,
   "uncertain": false,
@@ -16399,8 +17589,8 @@
   "size_label": "10.5 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "Kendall and",
-  "caption_taxon": "Kendall and",
+  "species": "Oxylebius pictus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -16414,8 +17604,8 @@
   ],
   "size_mm": 3.6,
   "size_label": "3.6mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Zaniolepis frenata",
   "caption_taxon": null,
   "uncertain": false,
@@ -16465,8 +17655,8 @@
   ],
   "size_mm": 3.6,
   "size_label": "3.6 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Zaniolepis frenata",
   "caption_taxon": null,
   "uncertain": false,
@@ -17247,10 +18437,10 @@
   ],
   "size_mm": 8.2,
   "size_label": "8.2 mm",
-  "stage": null,
-  "stage_source": null,
-  "species": null,
-  "caption_taxon": null,
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Agonomalus mozinoi",
+  "caption_taxon": "Agonomalus mozinoi",
   "uncertain": false,
   "needs_review": true
  },
@@ -17555,8 +18745,8 @@
   "size_label": "14.7 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "Busby and",
-  "caption_taxon": "Busby and",
+  "species": "Odontopyxis trispinosa",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -17572,8 +18762,8 @@
   "size_label": "5.2 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Busby and",
-  "caption_taxon": "Busby and",
+  "species": "Xeneretmus latifrons",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -17589,8 +18779,8 @@
   "size_label": "6.0mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Busby and",
-  "caption_taxon": "Busby and",
+  "species": "Xeneretmus latifrons",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -17640,8 +18830,8 @@
   "size_label": "5.2 mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Busby and",
-  "caption_taxon": "Busby and",
+  "species": "Xeneretmus latifrons",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -17808,8 +18998,8 @@
   ],
   "size_mm": 2.8,
   "size_label": "2.8mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Liparis fucensis",
   "caption_taxon": null,
   "uncertain": false,
@@ -17859,8 +19049,8 @@
   ],
   "size_mm": 2.2,
   "size_label": "2.2mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Liparis mucosus",
   "caption_taxon": null,
   "uncertain": false,
@@ -18779,8 +19969,8 @@
   "size_label": "4.7mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Late preflexion",
-  "caption_taxon": "Late preflexion",
+  "species": "Decapterus spp.",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -18898,8 +20088,8 @@
   "size_label": "0.84 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Watson and",
-  "caption_taxon": "Watson and",
+  "species": "Gnathanodon speciosus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -19222,6 +20412,74 @@
   "stage": "Egg",
   "stage_source": "caption",
   "species": "Trachurus symmetricus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p970.webp",
+  "box": [
+   107,
+   157,
+   691,
+   340
+  ],
+  "size_mm": 5.2,
+  "size_label": "5.2 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Nematistius pectoralis",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p970.webp",
+  "box": [
+   495,
+   325,
+   1118,
+   542
+  ],
+  "size_mm": 7.7,
+  "size_label": "7.7 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Nematistius pectoralis",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p970.webp",
+  "box": [
+   104,
+   552,
+   822,
+   889
+  ],
+  "size_mm": 12.5,
+  "size_label": "12.5 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Nematistius pectoralis",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p970.webp",
+  "box": [
+   322,
+   849,
+   1113,
+   1282
+  ],
+  "size_mm": 28.4,
+  "size_label": "28.4 mm",
+  "stage": "Juv",
+  "stage_source": "caption",
+  "species": "Nematistius pectoralis",
   "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
@@ -19618,6 +20876,74 @@
   "needs_review": true
  },
  {
+  "plate": "p1000.webp",
+  "box": [
+   126,
+   170,
+   638,
+   340
+  ],
+  "size_mm": 3.8,
+  "size_label": "3.8 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Lutjanus novemfasciatus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1000.webp",
+  "box": [
+   514,
+   242,
+   1095,
+   652
+  ],
+  "size_mm": 5.7,
+  "size_label": "5.7 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Lutjanus novemfasciatus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1000.webp",
+  "box": [
+   102,
+   575,
+   762,
+   958
+  ],
+  "size_mm": 7.8,
+  "size_label": "7.8 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Lutjanus novemfasciatus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1000.webp",
+  "box": [
+   361,
+   929,
+   1108,
+   1238
+  ],
+  "size_mm": 16.7,
+  "size_label": "16.7 mm",
+  "stage": "Tr",
+  "stage_source": "caption",
+  "species": "Lutjanus novemfasciatus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p1002.webp",
   "box": [
    115,
@@ -19630,6 +20956,91 @@
   "stage": "PrF",
   "stage_source": "caption",
   "species": "Lutjanus peru",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1006.webp",
+  "box": [
+   118,
+   148,
+   622,
+   334
+  ],
+  "size_mm": 2.6,
+  "size_label": "2.6 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Caulolatilus princeps",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1006.webp",
+  "box": [
+   228,
+   295,
+   788,
+   484
+  ],
+  "size_mm": 3.3,
+  "size_label": "3.3 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Caulolatilus princeps",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1006.webp",
+  "box": [
+   490,
+   467,
+   1114,
+   760
+  ],
+  "size_mm": 6.0,
+  "size_label": "6.0 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Caulolatilus princeps",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1006.webp",
+  "box": [
+   115,
+   714,
+   796,
+   1029
+  ],
+  "size_mm": 7.9,
+  "size_label": "7.9 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Caulolatilus princeps",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1006.webp",
+  "box": [
+   362,
+   974,
+   1115,
+   1293
+  ],
+  "size_mm": 16.8,
+  "size_label": "16.8 mm",
+  "stage": "Juv",
+  "stage_source": "caption",
+  "species": "Caulolatilus princeps",
   "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
@@ -19950,8 +21361,8 @@
   ],
   "size_mm": 2.8,
   "size_label": "2.8 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Atractoscion nobilis",
   "caption_taxon": null,
   "uncertain": false,
@@ -20001,8 +21412,8 @@
   ],
   "size_mm": 1.5,
   "size_label": "1.5 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Cheilotrema saturnum",
   "caption_taxon": null,
   "uncertain": false,
@@ -20086,8 +21497,8 @@
   ],
   "size_mm": 1.6,
   "size_label": "1.6 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Menticirrhus undulatus",
   "caption_taxon": null,
   "uncertain": false,
@@ -20103,8 +21514,8 @@
   ],
   "size_mm": 2.1,
   "size_label": "2.1 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Roncador stearnsii",
   "caption_taxon": null,
   "uncertain": false,
@@ -20154,8 +21565,8 @@
   ],
   "size_mm": 1.6,
   "size_label": "1.6 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Seriphus politus",
   "caption_taxon": null,
   "uncertain": false,
@@ -20171,8 +21582,8 @@
   ],
   "size_mm": 1.5,
   "size_label": "1.5 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Umbrina roncador",
   "caption_taxon": null,
   "uncertain": false,
@@ -20256,8 +21667,8 @@
   ],
   "size_mm": 3.8,
   "size_label": "3.8 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Girella nigricans",
   "caption_taxon": null,
   "uncertain": false,
@@ -20307,8 +21718,8 @@
   ],
   "size_mm": 3.8,
   "size_label": "3.8 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Girella nigricans",
   "caption_taxon": null,
   "uncertain": false,
@@ -20392,8 +21803,8 @@
   ],
   "size_mm": 3.0,
   "size_label": "3.0mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Medialuna californiensis",
   "caption_taxon": null,
   "uncertain": false,
@@ -20410,7 +21821,7 @@
   "size_mm": 6.8,
   "size_label": "6.8 mm",
   "stage": "F",
-  "stage_source": "media",
+  "stage_source": "caption",
   "species": "Medialuna californiensis",
   "caption_taxon": null,
   "uncertain": false,
@@ -20443,8 +21854,8 @@
   ],
   "size_mm": 3.0,
   "size_label": "3.0 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Medialuna californiensis",
   "caption_taxon": null,
   "uncertain": false,
@@ -20562,9 +21973,94 @@
   ],
   "size_mm": 2.2,
   "size_label": "2.2 mm",
-  "stage": "PrF",
+  "stage": "Y-S",
   "stage_source": "caption",
   "species": "Abudefduf troschelii",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1070.webp",
+  "box": [
+   961,
+   136,
+   1111,
+   427
+  ],
+  "size_mm": 1.2,
+  "size_label": "1.2 mm",
+  "stage": "Egg",
+  "stage_source": "caption",
+  "species": "Chromis punctipinnis",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1070.webp",
+  "box": [
+   118,
+   143,
+   793,
+   311
+  ],
+  "size_mm": 3.4,
+  "size_label": "3.4 mm",
+  "stage": "Y-S",
+  "stage_source": "caption",
+  "species": "Chromis punctipinnis",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1070.webp",
+  "box": [
+   117,
+   376,
+   835,
+   551
+  ],
+  "size_mm": 4.3,
+  "size_label": "4.3 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Chromis punctipinnis",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1070.webp",
+  "box": [
+   117,
+   611,
+   906,
+   868
+  ],
+  "size_mm": 5.5,
+  "size_label": "5.5 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Chromis punctipinnis",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1070.webp",
+  "box": [
+   115,
+   889,
+   1017,
+   1216
+  ],
+  "size_mm": 8.5,
+  "size_label": "8.5 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Chromis punctipinnis",
   "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
@@ -20664,8 +22160,8 @@
   ],
   "size_mm": 1.6,
   "size_label": "1.6 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Cirrhitidae",
   "caption_taxon": null,
   "uncertain": false,
@@ -20681,8 +22177,8 @@
   ],
   "size_mm": 1.6,
   "size_label": "1.6 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Cirrhitidae",
   "caption_taxon": null,
   "uncertain": false,
@@ -20904,8 +22400,8 @@
   "size_label": "0.76-0.80 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Matarese and",
-  "caption_taxon": "Matarese and",
+  "species": "Mugil cephalus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -21040,8 +22536,8 @@
   "size_label": "6.7 mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "Chameleon wrasse",
-  "caption_taxon": "Chameleon wrasse",
+  "species": "Halichoeres dispilus",
+  "caption_taxon": "Halichoeres dispilus",
   "uncertain": false,
   "needs_review": true
  },
@@ -21089,8 +22585,8 @@
   ],
   "size_mm": 2.2,
   "size_label": "2.2mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Halichoeres semicinctus",
   "caption_taxon": null,
   "uncertain": false,
@@ -21380,8 +22876,8 @@
   "size_label": "3.6mm",
   "stage": "PrF",
   "stage_source": "caption",
-  "species": "Late preflexion",
-  "caption_taxon": "Late preflexion",
+  "species": "Xyrichtys mundiceps",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -21431,8 +22927,8 @@
   "size_label": "9.0mm",
   "stage": "PoF",
   "stage_source": "caption",
-  "species": "Three smaller",
-  "caption_taxon": "Three smaller",
+  "species": "Xyrichtys mundiceps",
+  "caption_taxon": null,
   "uncertain": true,
   "needs_review": true
  },
@@ -21454,6 +22950,57 @@
   "needs_review": true
  },
  {
+  "plate": "p1118.webp",
+  "box": [
+   249,
+   174,
+   965,
+   348
+  ],
+  "size_mm": 7.9,
+  "size_label": "7.9 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Nicholsina denticulata",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1118.webp",
+  "box": [
+   175,
+   448,
+   1036,
+   765
+  ],
+  "size_mm": 12.9,
+  "size_label": "12.9 mm",
+  "stage": "Tr",
+  "stage_source": "caption",
+  "species": "Nicholsina denticulata",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1118.webp",
+  "box": [
+   110,
+   859,
+   1099,
+   1199
+  ],
+  "size_mm": 21.2,
+  "size_label": "21.2 mm",
+  "stage": "Juv",
+  "stage_source": "caption",
+  "species": "Nicholsina denticulata",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p1120.webp",
   "box": [
    266,
@@ -21465,8 +23012,8 @@
   "size_label": "3.7 mm",
   "stage": "F",
   "stage_source": "caption",
-  "species": "Early flexion",
-  "caption_taxon": "Early flexion",
+  "species": "Scarus sp.",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -21720,8 +23267,8 @@
   "size_label": "8.8 mm",
   "stage": "F",
   "stage_source": "caption",
-  "species": "Early flexion",
-  "caption_taxon": "Early flexion",
+  "species": "Ulvicola sanctaerosae",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -22230,8 +23777,8 @@
   "size_label": "20.6 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Pelagic juvenile",
-  "caption_taxon": "Pelagic juvenile",
+  "species": "Astroscopus zephyreus",
+  "caption_taxon": "Astroscopus zephyreus",
   "uncertain": false,
   "needs_review": true
  },
@@ -22281,8 +23828,8 @@
   "size_label": "6.8 mm",
   "stage": "F",
   "stage_source": "caption",
-  "species": "Early flexion",
-  "caption_taxon": "Early flexion",
+  "species": "Kathetostoma averruncus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -22876,8 +24423,8 @@
   "size_label": "1.0 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Hydrated ovarian",
-  "caption_taxon": "Hydrated ovarian",
+  "species": "Dactyioscopus iunaticus",
+  "caption_taxon": "Dactyioscopus iunaticus",
   "uncertain": false,
   "needs_review": true
  },
@@ -22961,8 +24508,8 @@
   "size_label": "1.0 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Hydrated ovarian",
-  "caption_taxon": "Hydrated ovarian",
+  "species": "Dactyioscopus iunaticus",
+  "caption_taxon": "Dactyioscopus iunaticus",
   "uncertain": false,
   "needs_review": true
  },
@@ -22979,6 +24526,74 @@
   "stage": null,
   "stage_source": null,
   "species": "Gillellus semicinctus?",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1196.webp",
+  "box": [
+   265,
+   247,
+   983,
+   432
+  ],
+  "size_mm": 2.8,
+  "size_label": "2.8 mm",
+  "stage": "Y-S",
+  "stage_source": "caption",
+  "species": "Entomacrodus chiostictus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1196.webp",
+  "box": [
+   264,
+   495,
+   985,
+   639
+  ],
+  "size_mm": 2.7,
+  "size_label": "2.7 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Entomacrodus chiostictus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1196.webp",
+  "box": [
+   197,
+   715,
+   1056,
+   911
+  ],
+  "size_mm": 6.6,
+  "size_label": "6.6 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Entomacrodus chiostictus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1196.webp",
+  "box": [
+   128,
+   984,
+   1133,
+   1182
+  ],
+  "size_mm": 17.4,
+  "size_label": "17.4 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Entomacrodus chiostictus",
   "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
@@ -23214,8 +24829,8 @@
   ],
   "size_mm": 5.8,
   "size_label": "5.8mm",
-  "stage": "F",
-  "stage_source": "media",
+  "stage": "PoF",
+  "stage_source": "caption",
   "species": "Hypsoblennius proteus",
   "caption_taxon": null,
   "uncertain": false,
@@ -23418,8 +25033,8 @@
   ],
   "size_mm": 10.2,
   "size_label": "10.2 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "F",
+  "stage_source": "caption",
   "species": "Icosteus aenigmaticus",
   "caption_taxon": null,
   "uncertain": false,
@@ -23540,6 +25155,57 @@
   "stage": null,
   "stage_source": null,
   "species": null,
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1224.webp",
+  "box": [
+   335,
+   280,
+   919,
+   432
+  ],
+  "size_mm": 1.7,
+  "size_label": "1.7 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Dormitator latifrons",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1224.webp",
+  "box": [
+   235,
+   517,
+   1026,
+   760
+  ],
+  "size_mm": 3.5,
+  "size_label": "3.5 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Dormitator latifrons",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1224.webp",
+  "box": [
+   138,
+   872,
+   1131,
+   1107
+  ],
+  "size_mm": 8.0,
+  "size_label": "8.0 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Dormitator latifrons",
   "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
@@ -23675,8 +25341,8 @@
   "size_label": "14.9 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Scales are",
-  "caption_taxon": "Scales are",
+  "species": "Clevelandia ios",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -24083,8 +25749,8 @@
   "size_label": "28.3 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Scales are",
-  "caption_taxon": "Scales are",
+  "species": "Lethops connectens",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -24098,8 +25764,8 @@
   ],
   "size_mm": 2.2,
   "size_label": "2.2mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Lythrypnus dalli",
   "caption_taxon": null,
   "uncertain": false,
@@ -24168,8 +25834,8 @@
   "size_label": "10.5 mm",
   "stage": "Tr",
   "stage_source": "caption",
-  "species": "Scales are",
-  "caption_taxon": "Scales are",
+  "species": "Lythrypnus dalli",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -24236,8 +25902,8 @@
   "size_label": "11.6 mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Scales are",
-  "caption_taxon": "Scales are",
+  "species": "Lythrypnus zebra",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -24457,8 +26123,8 @@
   "size_label": "4.0mm",
   "stage": "F",
   "stage_source": "caption",
-  "species": "Late flexion",
-  "caption_taxon": "Late flexion",
+  "species": "Clarkichthys bilineatus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -24786,6 +26452,108 @@
   "needs_review": true
  },
  {
+  "plate": "p1292.webp",
+  "box": [
+   889,
+   146,
+   1120,
+   377
+  ],
+  "size_mm": 0.8,
+  "size_label": "0.80-1.35 mm",
+  "stage": "Egg",
+  "stage_source": "caption",
+  "species": "Scomber japonicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1292.webp",
+  "box": [
+   125,
+   155,
+   768,
+   378
+  ],
+  "size_mm": 3.3,
+  "size_label": "3.3 mm",
+  "stage": "Y-S",
+  "stage_source": "caption",
+  "species": "Scomber japonicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1292.webp",
+  "box": [
+   242,
+   383,
+   965,
+   600
+  ],
+  "size_mm": 4.0,
+  "size_label": "4.0 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Scomber japonicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1292.webp",
+  "box": [
+   331,
+   597,
+   1125,
+   809
+  ],
+  "size_mm": 7.8,
+  "size_label": "7.8 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Scomber japonicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1292.webp",
+  "box": [
+   128,
+   813,
+   977,
+   1049
+  ],
+  "size_mm": 10.5,
+  "size_label": "10.5 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Scomber japonicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1292.webp",
+  "box": [
+   144,
+   1045,
+   1129,
+   1314
+  ],
+  "size_mm": 16.5,
+  "size_label": "16.5 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Scomber japonicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p1294.webp",
   "box": [
    118,
@@ -24795,8 +26563,8 @@
   ],
   "size_mm": 2.3,
   "size_label": "2.3 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Scomberomorus sierra",
   "caption_taxon": null,
   "uncertain": false,
@@ -24814,8 +26582,8 @@
   "size_label": "2.1 mm",
   "stage": "Y-S",
   "stage_source": "caption",
-  "species": "Reared yolk",
-  "caption_taxon": "Reared yolk",
+  "species": "Thunnus albacares",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -24985,6 +26753,108 @@
   "stage": null,
   "stage_source": null,
   "species": null,
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1310.webp",
+  "box": [
+   889,
+   159,
+   1122,
+   392
+  ],
+  "size_mm": 1.7,
+  "size_label": "1.7 mm",
+  "stage": "Egg",
+  "stage_source": "caption",
+  "species": "Icichthys lockingtoni",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1310.webp",
+  "box": [
+   120,
+   160,
+   771,
+   327
+  ],
+  "size_mm": 4.3,
+  "size_label": "4.3 mm",
+  "stage": "Y-S",
+  "stage_source": "caption",
+  "species": "Icichthys lockingtoni",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1310.webp",
+  "box": [
+   121,
+   352,
+   841,
+   479
+  ],
+  "size_mm": 8.2,
+  "size_label": "8.2 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Icichthys lockingtoni",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1310.webp",
+  "box": [
+   122,
+   515,
+   914,
+   690
+  ],
+  "size_mm": 10.4,
+  "size_label": "10.4 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Icichthys lockingtoni",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1310.webp",
+  "box": [
+   122,
+   738,
+   1024,
+   958
+  ],
+  "size_mm": 13.5,
+  "size_label": "13.5 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Icichthys lockingtoni",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1310.webp",
+  "box": [
+   129,
+   980,
+   1123,
+   1307
+  ],
+  "size_mm": 20.0,
+  "size_label": "20.0 mm",
+  "stage": "Juv",
+  "stage_source": "caption",
+  "species": "Icichthys lockingtoni",
   "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
@@ -25407,8 +27277,8 @@
   ],
   "size_mm": 1.8,
   "size_label": "1.8 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Citharichthys stigmaeus",
   "caption_taxon": null,
   "uncertain": false,
@@ -25475,8 +27345,8 @@
   ],
   "size_mm": 1.8,
   "size_label": "1.8 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Citharichthys stigmaeus",
   "caption_taxon": null,
   "uncertain": false,
@@ -25636,6 +27506,159 @@
   "needs_review": true
  },
  {
+  "plate": "p1364.webp",
+  "box": [
+   726,
+   155,
+   907,
+   336
+  ],
+  "size_mm": 0.68,
+  "size_label": "0.68-0.83 mm",
+  "stage": "Egg",
+  "stage_source": "caption",
+  "species": "Paralichthys californicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1364.webp",
+  "box": [
+   925,
+   155,
+   1105,
+   336
+  ],
+  "size_mm": null,
+  "size_label": null,
+  "stage": null,
+  "stage_source": null,
+  "species": "Paralichthys californicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1364.webp",
+  "box": [
+   115,
+   164,
+   491,
+   264
+  ],
+  "size_mm": 2.0,
+  "size_label": "2.0 mm",
+  "stage": "Y-S",
+  "stage_source": "caption",
+  "species": "Paralichthys californicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1364.webp",
+  "box": [
+   307,
+   268,
+   659,
+   380
+  ],
+  "size_mm": 2.2,
+  "size_label": "2.2 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Paralichthys californicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1364.webp",
+  "box": [
+   532,
+   395,
+   977,
+   560
+  ],
+  "size_mm": 4.5,
+  "size_label": "4.5 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Paralichthys californicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1364.webp",
+  "box": [
+   121,
+   451,
+   606,
+   721
+  ],
+  "size_mm": 5.4,
+  "size_label": "5.4 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Paralichthys californicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1364.webp",
+  "box": [
+   569,
+   611,
+   1114,
+   897
+  ],
+  "size_mm": 7.0,
+  "size_label": "7.0 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Paralichthys californicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1364.webp",
+  "box": [
+   575,
+   906,
+   1118,
+   1001
+  ],
+  "size_mm": null,
+  "size_label": null,
+  "stage": null,
+  "stage_source": null,
+  "species": "Paralichthys californicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1364.webp",
+  "box": [
+   126,
+   950,
+   723,
+   1274
+  ],
+  "size_mm": 8.7,
+  "size_label": "8.7 mm",
+  "stage": "Tr",
+  "stage_source": "caption",
+  "species": "Paralichthys californicus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p1366.webp",
   "box": [
    119,
@@ -25648,6 +27671,74 @@
   "stage": "PrF",
   "stage_source": "media",
   "species": "Xystreurys liolepis",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1372.webp",
+  "box": [
+   131,
+   150,
+   620,
+   261
+  ],
+  "size_mm": 1.9,
+  "size_label": "1.9 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Bothus leopardinus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1372.webp",
+  "box": [
+   559,
+   170,
+   1104,
+   464
+  ],
+  "size_mm": 4.5,
+  "size_label": "4.5 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Bothus leopardinus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1372.webp",
+  "box": [
+   119,
+   448,
+   723,
+   818
+  ],
+  "size_mm": 8.5,
+  "size_label": "8.5 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Bothus leopardinus",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1372.webp",
+  "box": [
+   353,
+   798,
+   1126,
+   1314
+  ],
+  "size_mm": 27.1,
+  "size_label": "27.1 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Bothus leopardinus",
   "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
@@ -25721,6 +27812,108 @@
   "needs_review": true
  },
  {
+  "plate": "p1386.webp",
+  "box": [
+   883,
+   156,
+   1119,
+   395
+  ],
+  "size_mm": 3.0,
+  "size_label": "3.0 mm",
+  "stage": "Egg",
+  "stage_source": "caption",
+  "species": "Embassichthys bathybius",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1386.webp",
+  "box": [
+   116,
+   160,
+   588,
+   257
+  ],
+  "size_mm": 9.8,
+  "size_label": "9.8 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Embassichthys bathybius",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1386.webp",
+  "box": [
+   275,
+   312,
+   838,
+   450
+  ],
+  "size_mm": 15.4,
+  "size_label": "15.4 mm",
+  "stage": "PrF",
+  "stage_source": "caption",
+  "species": "Embassichthys bathybius",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1386.webp",
+  "box": [
+   519,
+   492,
+   1125,
+   653
+  ],
+  "size_mm": 18.5,
+  "size_label": "18.5 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Embassichthys bathybius",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1386.webp",
+  "box": [
+   120,
+   629,
+   745,
+   902
+  ],
+  "size_mm": 16.2,
+  "size_label": "16.2 mm",
+  "stage": "F",
+  "stage_source": "caption",
+  "species": "Embassichthys bathybius",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
+  "plate": "p1386.webp",
+  "box": [
+   449,
+   890,
+   1125,
+   1278
+  ],
+  "size_mm": 20.9,
+  "size_label": "20.9 mm",
+  "stage": "PoF",
+  "stage_source": "caption",
+  "species": "Embassichthys bathybius",
+  "caption_taxon": null,
+  "uncertain": false,
+  "needs_review": true
+ },
+ {
   "plate": "p1388.webp",
   "box": [
    151,
@@ -25730,8 +27923,8 @@
   ],
   "size_mm": 3.3,
   "size_label": "3.3 mm",
-  "stage": null,
-  "stage_source": null,
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": null,
   "caption_taxon": null,
   "uncertain": false,
@@ -25800,8 +27993,8 @@
   "size_label": "1.9 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Ahlstrom and",
-  "caption_taxon": "Ahlstrom and",
+  "species": "Glyptocephalus zachirus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -26344,8 +28537,8 @@
   "size_label": "0.77 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Developmental stages",
-  "caption_taxon": "Developmental stages",
+  "species": "Achirus mazatlanus",
+  "caption_taxon": "Achirus mazatlanus",
   "uncertain": false,
   "needs_review": true
  },
@@ -26378,8 +28571,8 @@
   "size_label": "0.80 mm",
   "stage": "Egg",
   "stage_source": "caption",
-  "species": "Matarese and",
-  "caption_taxon": "Matarese and",
+  "species": "Symphurus atricaudus",
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -26548,8 +28741,8 @@
   "size_label": "5.0mm",
   "stage": "Juv",
   "stage_source": "caption",
-  "species": "Leis and",
-  "caption_taxon": "Leis and",
+  "species": null,
+  "caption_taxon": null,
   "uncertain": false,
   "needs_review": true
  },
@@ -26631,8 +28824,8 @@
   ],
   "size_mm": 1.4,
   "size_label": "1.4 mm",
-  "stage": "PrF",
-  "stage_source": "media",
+  "stage": "Y-S",
+  "stage_source": "caption",
   "species": "Sphoeroides lobatus",
   "caption_taxon": null,
   "uncertain": false,

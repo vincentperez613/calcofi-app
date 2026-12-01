@@ -108,6 +108,13 @@ data class Species(
      * coincide con el libro impreso.
      */
     val errata: List<String> = emptyList(),
+    /**
+     * Pigmento por region, por codigo de etapa como [stageSizes]. Viene de
+     * pigmento.json, aparte de species.json (ver Pigmento.kt).
+     */
+    val pigmento: Map<String, PigmentoEtapa> = emptyMap(),
+    /** El campo "Pigmentation:" de la ficha, tal cual (ingles, con OCR), para mostrarlo. */
+    val textoPigmento: String? = null,
 ) {
     val genus: String get() = species.substringBefore(' ')
 

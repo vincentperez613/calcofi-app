@@ -286,11 +286,15 @@ fun BotonSeleccionable(
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
+        // Centrado y con margen: un texto que no entra en una linea (o que
+        // crece al ponerse en negrita) se parte sin pegarse al borde.
         Text(
             texto,
             fontSize = dimensiones.tamanoTextoBase,
             fontWeight = if (seleccionado) FontWeight.Bold else FontWeight.Normal,
             color = if (seleccionado) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 6.dp),
         )
     }
 }

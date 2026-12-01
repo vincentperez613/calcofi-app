@@ -4,6 +4,8 @@ import cal.cofi.atlas.ALETAS
 import cal.cofi.atlas.AtlasData
 import cal.cofi.atlas.CHARACTER_CLASS
 import cal.cofi.atlas.NUNCA_SE_PREGUNTAN
+import cal.cofi.atlas.PIGMENTO_POR_REGIONES
+import cal.cofi.atlas.RegionPigmento
 import cal.cofi.atlas.ReglasInterrogatorio
 import cal.cofi.atlas.Stage
 import cal.cofi.atlas.TALLA_ETAPA
@@ -64,6 +66,61 @@ val PROMPTS_ALETA: Map<String, String> = mapOf(
     "pelvica" to "Count pelvic-fin rays (one side).",
     "pectoral" to "Count pectoral-fin rays (one side).",
 )
+
+/**
+ * La pectoral en preflexion: la unica aleta que se ofrece tan temprano, y
+ * solo porque en algunas larvas ya tiene radios. Lo normal es que no.
+ */
+const val PROMPT_PECTORAL_TEMPRANA =
+    "If the pectoral fins already have rays, count them (one side). Most preflexion larvae have none yet."
+
+/** Que significa marcar un conteo como parcial (Observation.minimo). */
+const val AYUDA_CONTEO_PARCIAL =
+    "The count is taken as a minimum: it only rules out species with fewer rays than you counted."
+
+/** La pregunta de pigmento por regiones (TipoPregunta.Pigmento). */
+const val PROMPT_PIGMENTO = "Mark every region where you see melanophores."
+
+/**
+ * Lo de "no marcada = no se" es lo importante: el motor nunca toma una
+ * region sin marcar como ausente (ver Pigmento.kt).
+ */
+const val AYUDA_PIGMENTO =
+    "Tap the regions on the drawing or in the list. Leave unmarked anything you did not check or " +
+        "cannot see: an unmarked region counts as unknown, not as absent."
+
+/**
+ * Nombre de cada region en la pregunta, el resultado y el historial. Son los
+ * de la clave de Alaska ("Pigmentation region definitions"): cortos, para
+ * que entren en un boton de telefono, y el mapa muestra donde cae cada uno.
+ */
+fun nombreRegion(region: RegionPigmento): String = when (region) {
+    RegionPigmento.BOCA -> "Mouth"
+    RegionPigmento.CORONA -> "Crown"
+    RegionPigmento.NUCA -> "Nape"
+    RegionPigmento.MEJILLA -> "Cheek"
+    RegionPigmento.ISTMO -> "Isthmus"
+    RegionPigmento.INTESTINO_DORSAL -> "Dorsal gut"
+    RegionPigmento.INTESTINO_LATERAL -> "Lateral gut"
+    RegionPigmento.INTESTINO_VENTRAL -> "Ventral gut"
+    RegionPigmento.DORSAL -> "Dorsal"
+    RegionPigmento.MEDIOLATERAL -> "Mediolateral"
+    RegionPigmento.VENTRAL -> "Ventral"
+    RegionPigmento.CAUDAL -> "Caudal"
+    RegionPigmento.MEMBRANA -> "Finfold"
+    RegionPigmento.ALETA_PECTORAL -> "Pectoral fin"
+    RegionPigmento.ALETA_DORSAL -> "Dorsal fin"
+    RegionPigmento.ALETA_ANAL -> "Anal fin"
+    RegionPigmento.ALETA_CAUDAL -> "Caudal fin"
+    RegionPigmento.ALETA_PELVICA -> "Pelvic fin"
+}
+
+/** La talla, que ahora es la ultima pregunta y no un dato de la captura. */
+const val PROMPT_TALLA = "Measure body length (BL), in mm."
+
+const val AYUDA_TALLA =
+    "Notochord length (NL) in preflexion and flexion; standard length (SL) in postflexion. " +
+        "It is compared with the size range the atlas gives for this stage. Skip it if the specimen was not measured."
 
 /**
  * El atlas escribe las espinas en romanos ("III", "I,5"); el tecnico escribe
@@ -142,6 +199,7 @@ val REGLAS_APP: ReglasInterrogatorio = ReglasInterrogatorio(
  */
 private val ETIQUETAS: Map<String, String> = mapOf(
     TALLA_ETAPA to "Body length (BL) for the stage",
+    PIGMENTO_POR_REGIONES to "Pigment by region",
     "gut_length" to "Preanal length vs. half BL",
     "myomeres_total" to "Total myomeres",
     "myomeres_preanal" to "Preanal myomeres",
@@ -164,6 +222,12 @@ private val ETIQUETAS: Map<String, String> = mapOf(
     "Pectoral spines" to "Pectoral-fin spines",
     "Pectoral" to "Pectoral-fin soft rays",
 )
+
+/** Como se muestra una observacion guardada: un conteo parcial lleva "≥" delante. */
+fun textoValorObservado(valor: Double, minimo: Boolean): String {
+    val numero = if (valor == valor.toLong().toDouble()) valor.toLong().toString() else valor.toString()
+    return if (minimo) "≥ $numero (still forming)" else numero
+}
 
 /**
  * Caracteres que ya no se preguntan pero siguen en sesiones guardadas: los
@@ -192,7 +256,8 @@ private val ETIQUETAS_HISTORICAS: Map<String, String> = mapOf(
  * por aca: pregunta con [PROMPTS].
  */
 fun traducirCaracter(character: String): String =
-    ETIQUETAS[claveCanonica(character)]
+    RegionPigmento.deClave(character)?.let { "Pigment: ${nombreRegion(it).lowercase()}" }
+        ?: ETIQUETAS[claveCanonica(character)]
         ?: ETIQUETAS_HISTORICAS[character]
         ?: character
 

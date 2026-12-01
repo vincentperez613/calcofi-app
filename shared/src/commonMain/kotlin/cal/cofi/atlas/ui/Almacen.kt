@@ -21,6 +21,9 @@ import kotlinx.serialization.json.Json
  * campos desaparecieran de la clase, las medidas ya guardadas en los
  * dispositivos se borrarian en el siguiente guardado. El dato crudo es el
  * activo: con los mm se puede recalcular, con el porcentaje solo no.
+ *
+ * [minimo]: el conteo es de una aleta que todavia se estaba formando
+ * (Observation.minimo). false en todo lo guardado antes de que existiera.
  */
 @Serializable
 data class ObservacionGuardada(
@@ -29,6 +32,7 @@ data class ObservacionGuardada(
     val categorico: String? = null,
     val numeradorMm: Double? = null,
     val denominadorMm: Double? = null,
+    val minimo: Boolean = false,
 )
 
 /**
@@ -62,9 +66,13 @@ data class ResultadoGuardado(
 /**
  * Una sesion de captura completa. [resultado] es null mientras el
  * interrogatorio sigue abierto o si el tecnico abandono antes de terminar
- * — pero [tallaMm], [etapa] y [observaciones] ya estan guardados desde que
+ * — pero [etapa], [observaciones] y [tallaMm] ya estan guardados desde que
  * se contestaron, no solo al final. Una identificacion se puede recalcular
  * en cuanto mejoren las reglas; una medicion que nunca se guardo, no.
+ *
+ * [tallaMm] es null hasta que se contesta la ultima pregunta (la talla ya
+ * no se pide en la captura), o si el ejemplar no se midio. Las sesiones de
+ * antes la traen siempre.
  *
  * Todo campo nuevo lleva default: si una sesion vieja no decodifica,
  * [Almacen] empieza una lista nueva y el siguiente guardado borra el
@@ -74,7 +82,7 @@ data class ResultadoGuardado(
 data class SesionGuardada(
     val id: String,
     val fechaHoraIso: String,
-    val tallaMm: Double,
+    val tallaMm: Double? = null,
     val etapa: String,
     val observaciones: List<ObservacionGuardada> = emptyList(),
     val resultado: ResultadoGuardado? = null,
@@ -167,21 +175,26 @@ object Almacen {
      * Arranca una sesion nueva y la deja en disco de inmediato, con
      * observaciones vacias. Se llama al salir de la captura — antes de la
      * primera pregunta, sea de la fase que sea — para que un abandono a
-     * mitad de interrogatorio no pierda ni siquiera eso.
+     * mitad de interrogatorio no pierda ni siquiera eso. Sin talla: esa se
+     * pide al final ([registrarTalla]).
      */
-    fun iniciarSesion(stage: Stage, tallaMm: Double, mesColecta: Int?, zonaColecta: String?): String {
+    fun iniciarSesion(stage: Stage, mesColecta: Int?, zonaColecta: String?): String {
         val ahora = AlmacenamientoPlataforma.ahoraIso()
         val id = "$ahora-${(1000..9999).random()}"
         val nueva = SesionGuardada(
             id = id,
             fechaHoraIso = ahora,
-            tallaMm = tallaMm,
             etapa = stage.name,
             mesColecta = mesColecta,
             zonaColecta = zonaColecta,
         )
         escribirTodas(leerTodas() + nueva)
         return id
+    }
+
+    /** La respuesta a la ultima pregunta; null si no se midio (o si "Atras" la deshizo). */
+    fun registrarTalla(id: String, tallaMm: Double?) {
+        actualizar(id) { it.copy(tallaMm = tallaMm) }
     }
 
     /** El tecnico volvio a la captura y corrigio mes o zona: misma sesion, no una nueva. */
@@ -192,7 +205,10 @@ object Almacen {
     /** Se llama una vez por cada respuesta, no al final: esa es la regla que no se negocia. */
     fun agregarObservacion(id: String, obs: Observation) {
         actualizar(id) {
-            it.copy(observaciones = it.observaciones + ObservacionGuardada(obs.character, obs.value, obs.categorical))
+            it.copy(
+                observaciones = it.observaciones +
+                    ObservacionGuardada(obs.character, obs.value, obs.categorical, minimo = obs.minimo),
+            )
         }
     }
 
@@ -284,6 +300,10 @@ internal fun construirCsv(sesiones: List<SesionGuardada>): String {
     // extra con el dato crudo en mm — el porcentaje solo (columna de
     // arriba) no alcanza para recalcular.
     val caracteresRazon = todasLasObs.filter { it.numeradorMm != null }.map { it.character }.toSortedSet()
+    // Los que alguna vez se contaron con la aleta todavia formandose: una
+    // columna "<caracter>_partial" (yes/no). Asi la columna del conteo sigue
+    // siendo numerica y no hay que escribir "≥12" en ella.
+    val caracteresParciales = todasLasObs.filter { it.minimo }.map { it.character }.toSortedSet()
 
     // Las columnas nuevas van despues de las que ya existian, para no
     // correr de lugar las que alguien ya este leyendo por posicion.
@@ -293,14 +313,15 @@ internal fun construirCsv(sesiones: List<SesionGuardada>): String {
         "collection_month", "collection_locality",
     ) + (1..3).flatMap { n ->
         listOf("top${n}_risk", "top${n}_season", "top${n}_in_range", "top${n}_risk_reasons")
-    } + caracteres + caracteresRazon.flatMap { listOf("${it}_numerator_mm", "${it}_denominator_mm") }
+    } + caracteres + caracteresRazon.flatMap { listOf("${it}_numerator_mm", "${it}_denominator_mm") } +
+        caracteresParciales.map { "${it}_partial" }
 
     val filas = sesiones.map { sesion ->
         val top = sesion.resultado?.top3.orEmpty()
         val fijas = listOf(
             sesion.id,
             sesion.fechaHoraIso,
-            sesion.tallaMm.toString(),
+            sesion.tallaMm?.toString() ?: "",
             sesion.etapa,
             sesion.resultado?.label ?: "",
             sesion.resultado?.nivel ?: "",
@@ -338,7 +359,15 @@ internal fun construirCsv(sesiones: List<SesionGuardada>): String {
             val o = porCaracter[clave]
             listOf(o?.numeradorMm?.toString() ?: "", o?.denominadorMm?.toString() ?: "")
         }
-        fijas + riesgo + dinamicas + crudasRazon
+        val parciales = caracteresParciales.map { clave ->
+            val o = porCaracter[clave]
+            when {
+                o?.valor == null -> ""
+                o.minimo -> "yes"
+                else -> "no"
+            }
+        }
+        fijas + riesgo + dinamicas + crudasRazon + parciales
     }
 
     return buildString {

@@ -8,6 +8,7 @@ import cal.cofi.atlas.MIOMEROS_TOTALES
 import cal.cofi.atlas.Stage
 import cal.cofi.atlas.TALLA_ETAPA
 import cal.cofi.atlas.interrogar
+import cal.cofi.atlas.ordenDeFases
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -58,8 +59,8 @@ class SesionAdaptativaTest {
             r.identificacion.candidates.map { it.species.id }.toSet(),
             "todas las especies deberian seguir vivas cuando nada se responde",
         )
-        // La talla se captura siempre, antes de preguntar: es la unica
-        // evidencia que queda, y solo para las especies con ventana.
+        // La talla se pide siempre, al final: es la unica evidencia que
+        // queda, y solo para las especies con ventana.
         assertTrue(
             r.identificacion.candidates.all { c -> (c.supporting + c.contradicting).all { it == TALLA_ETAPA } },
         )
@@ -108,12 +109,18 @@ class IdentificacionCompletaTest {
             println("  ${c.species.species}: ${(c.score * 100).toInt()}% a favor=${c.supporting} en contra=${c.contradicting}")
         }
 
-        // Orden: las fases nunca retroceden; primero la forma (el intestino),
-        // y dentro de Meristica los miomeros van primero.
+        // Orden: las fases nunca retroceden; en postflexion el primer filtro
+        // es la meristica de las aletas (la anal, ancla), los miomeros, si
+        // se piden, van despues de la pigmentacion, y la talla es lo ultimo.
+        val orden = ordenDeFases(Stage.POF)
         val fases = r.preguntas.map { it.fase }
-        assertEquals(fases.sortedBy { it.ordinal }, fases)
-        assertEquals("gut_length", r.preguntas.first().clave)
-        assertEquals(MIOMEROS_TOTALES, r.preguntas.first { it.fase == Fase.MIOMEROS }.clave)
+        assertEquals(fases.sortedBy { orden.indexOf(it) }, fases)
+        assertEquals("Anal rays", r.preguntas.first().clave)
+        assertEquals(Fase.ALETAS, r.preguntas.first().fase)
+        assertEquals(TALLA_ETAPA, r.preguntas.last().clave)
+        val miomeros = r.preguntas.indexOfFirst { it.fase == Fase.MIOMEROS }
+        val pigmento = r.preguntas.indexOfFirst { it.fase == Fase.PIGMENTACION }
+        if (miomeros >= 0 && pigmento >= 0) assertTrue(miomeros > pigmento, "miomeros antes que pigmento")
         // Cada conteo una sola vez.
         val claves = r.preguntas.flatMap { it.claves }
         assertEquals(claves.toSet().size, claves.size, "claves repetidas: $claves")

@@ -57,54 +57,91 @@ private val EJEMPLAR_BETA: Map<String, Any> = mapOf(
     "hindgut_pigment" to "absent",
 )
 
+/** Las fases de [r] respetan el orden de la etapa: nunca vuelven a una anterior. */
+private fun assertFasesEnOrden(stage: Stage, r: Recorrido) {
+    val orden = ordenDeFases(stage)
+    val fases = r.preguntas.map { it.fase }
+    assertEquals(fases.sortedBy { orden.indexOf(it) }, fases, "las fases nunca deben retroceder: $fases")
+}
+
 class FasesTest {
 
     @Test
-    fun lasFasesSalenEnOrdenYTerminaEnPigmento() {
-        // Forma "no se": la fase Forma se pregunta pero no decide, y el
-        // resto de las fases tiene que hacer el trabajo, en orden.
+    fun deFlexionEnAdelanteEmpiezaPorLosRadiosYTerminaEnLaTalla() {
+        // Forma "no se": la fase Forma se pregunta pero no decide, y la
+        // pigmentacion termina de separar a alfa de beta. Los miomeros no
+        // hacen falta (ya no queda a quien separar): no se piden.
         val r = interrogar(tresEspecies(), Stage.POF, reglas(), EJEMPLAR_BETA)
         val fases = r.preguntas.map { it.fase }
 
-        assertEquals(Fase.FORMA, fases.first())
-        assertEquals(fases.sortedBy { it.ordinal }, fases, "las fases nunca deben retroceder: $fases")
-        assertEquals(
-            listOf(Fase.FORMA, Fase.MIOMEROS, Fase.ALETAS, Fase.PIGMENTACION),
-            fases.distinct(),
+        assertEquals(Fase.ALETAS, fases.first())
+        assertEquals("Anal rays", r.preguntas.first().clave)
+        assertFasesEnOrden(Stage.POF, r)
+        assertEquals(listOf(Fase.ALETAS, Fase.FORMA, Fase.PIGMENTACION, Fase.TALLA), fases.distinct())
+        assertTrue(r.preguntas.none { it.fase == Fase.MIOMEROS }, "resuelta antes: ${r.preguntas.map { it.clave }}")
+        assertEquals(TALLA_ETAPA, r.preguntas.last().clave)
+        assertEquals("Beta sinteticus", r.identificacion.label)
+    }
+
+    @Test
+    fun enPostflexionLosMiomerosVanAlFinalSiTodaviaSeparan() {
+        // Sin pigmento ni forma, alfa y beta solo se separan por miomeros
+        // (que ahora difieren): se piden, pero despues de todo lo demas y
+        // justo antes de la talla.
+        val alfa = especieSintetica(
+            "alfa", meristics = mapOf("Anal rays" to (10.0 to 12.0)),
+            diagnostic = mapOf(MIOMEROS_TOTALES to rango(30.0, 32.0), "hindgut_pigment" to valor("present")),
         )
-        assertEquals(MIOMEROS_TOTALES, r.preguntas.first { it.fase == Fase.MIOMEROS }.clave)
+        val beta = especieSintetica(
+            "beta", meristics = mapOf("Anal rays" to (10.0 to 12.0)),
+            diagnostic = mapOf(MIOMEROS_TOTALES to rango(40.0, 42.0), "hindgut_pigment" to valor("present")),
+        )
+        val r = interrogar(
+            atlasSintetico(alfa, beta), Stage.POF, ReglasInterrogatorio(PREGUNTABLES_PRUEBA),
+            mapOf("Anal rays" to 11.0, "hindgut_pigment" to "present", MIOMEROS_TOTALES to 41.0),
+        )
+        // Las dos anclas de aleta (la dorsal se pide aunque estas fichas no
+        // la traigan: es el chequeo de familia), los miomeros y la talla.
+        assertEquals(listOf("Anal rays", "Dorsal rays", MIOMEROS_TOTALES, TALLA_ETAPA), r.preguntas.map { it.clave })
+        val miomeros = r.preguntas.single { it.clave == MIOMEROS_TOTALES }
+        assertEquals(Fase.MIOMEROS, miomeros.fase)
+        assertEquals(null, miomeros.ancla, "de flexion en adelante los miomeros ya no son ancla")
+        assertFasesEnOrden(Stage.POF, r)
         assertEquals("Beta sinteticus", r.identificacion.label)
     }
 
     @Test
     fun unaFaseSinPreguntasSeSaltaSola() {
-        // Sin ningun caracter de forma (como el bundle de hoy) la primera
-        // pregunta ya es de miomeros: no hay una pantalla de Forma vacia.
+        // Sin ningun caracter de forma (como casi todo el bundle de hoy) no
+        // hay una pantalla de Forma vacia.
         val r = interrogar(tresEspecies(conForma = false), Stage.POF, reglas(), EJEMPLAR_BETA)
-        assertEquals(Fase.MIOMEROS, r.preguntas.first().fase)
+        assertEquals(Fase.ALETAS, r.preguntas.first().fase)
         assertTrue(r.preguntas.none { it.fase == Fase.FORMA })
     }
 
     @Test
-    fun losRadiosSoloSePreguntanSiLaEtapaLosTiene() {
-        // En preflexion no hay aletas que contar: de Miomeros salta a
-        // Pigmentacion, sin pedir anal ni dorsal (el filtro grueso de antes
-        // los pedia siempre).
+    fun enPreflexionEmpiezaPorLosMiomerosYNoPideRadiosQueNoHay() {
+        // En preflexion no hay aletas que contar (y estas especies no traen
+        // pectoral): de Miomeros salta a Pigmentacion, sin pedir anal ni
+        // dorsal, y termina en la talla.
         val r = interrogar(tresEspecies(conForma = false), Stage.PRF, reglas(), EJEMPLAR_BETA)
         assertTrue(r.preguntas.none { it.fase == Fase.ALETAS }, "en PrF no deberia haber preguntas de aletas")
-        assertEquals(listOf(Fase.MIOMEROS, Fase.PIGMENTACION), r.preguntas.map { it.fase }.distinct())
+        assertEquals(listOf(Fase.MIOMEROS, Fase.PIGMENTACION, Fase.TALLA), r.preguntas.map { it.fase }.distinct())
+        assertEquals(MIOMEROS_TOTALES, r.preguntas.first().clave)
+        assertTrue(r.preguntas.first().ancla != null, "en preflexion los miomeros siguen siendo ancla")
     }
 
     @Test
     fun lasAnclasSePidenAunqueLaEspecieYaEsteResuelta() {
-        // La forma deja solo a beta; los conteos con tabla por familia se
-        // piden igual (son el chequeo a nivel familia), y nada mas.
-        val r = interrogar(tresEspecies(), Stage.POF, reglas(), EJEMPLAR_BETA + (FORMA to "media"))
-        assertEquals(
-            listOf(FORMA, MIOMEROS_TOTALES, "Anal rays", "Dorsal rays"),
-            r.preguntas.map { it.clave },
+        // La anal ya deja solo a gama; la dorsal se pide igual (las anclas
+        // son el chequeo a nivel familia), y despues solo la talla.
+        val ejemplarGama = mapOf<String, Any>(
+            "Anal spines" to 0.0, "Anal rays" to 21.0, "Dorsal spines" to 0.0, "Dorsal rays" to 8.0,
         )
-        assertTrue(r.preguntas.drop(1).all { it.ancla != null })
+        val r = interrogar(tresEspecies(conForma = false), Stage.POF, reglas(), ejemplarGama)
+        assertEquals(listOf("Anal rays", "Dorsal rays", TALLA_ETAPA), r.preguntas.map { it.clave })
+        assertTrue(r.preguntas.take(2).all { it.ancla != null })
+        assertEquals("Gama sinteticus", r.identificacion.label)
     }
 
     @Test
@@ -114,16 +151,19 @@ class FasesTest {
         // exactamente la misma pregunta, tambien al cruzar de fase.
         val data = tresEspecies()
         val engine = IdentificationEngine(data)
-        val r = interrogar(data, Stage.POF, reglas(), EJEMPLAR_BETA)
+        val r = interrogar(data, Stage.POF, reglas(), EJEMPLAR_BETA, tallaMm = 12.0)
 
         for ((i, estadoPrevio) in r.estados.withIndex()) {
             val paso = assertIs<PasoInterrogatorio.Preguntar>(
-                siguientePaso(engine, Stage.POF, estadoPrevio, null, reglas()),
+                siguientePaso(engine, Stage.POF, estadoPrevio, reglas()),
             )
             assertEquals(r.preguntas[i], paso.pregunta, "al volver al estado $i deberia repetirse la pregunta $i")
         }
         val cruces = r.preguntas.zipWithNext().count { (a, b) -> a.fase != b.fase }
         assertTrue(cruces >= 3, "el recorrido deberia cruzar al menos tres fases")
+        // Deshacer la talla (volver al ultimo estado) la borra del estado.
+        assertEquals(12.0, r.final.tallaMm)
+        assertNull(r.estados.last().tallaMm)
     }
 }
 
@@ -131,12 +171,9 @@ class PreguntaDeOpcionesTest {
 
     @Test
     fun formaConTresOpcionesEnOrdenDeCatalogo() {
-        val engine = IdentificationEngine(tresEspecies())
-        val paso = assertIs<PasoInterrogatorio.Preguntar>(
-            siguientePaso(engine, Stage.POF, EstadoInterrogatorio(), null, reglas()),
-        )
-        assertEquals(Fase.FORMA, paso.pregunta.fase)
-        val tipo = assertIs<TipoPregunta.Opciones>(paso.pregunta.tipo)
+        val r = interrogar(tresEspecies(), Stage.POF, reglas(), EJEMPLAR_BETA)
+        val forma = r.preguntas.single { it.fase == Fase.FORMA }
+        val tipo = assertIs<TipoPregunta.Opciones>(forma.tipo)
         assertEquals(CATALOGO_FORMA, tipo.valores)
     }
 
@@ -151,11 +188,95 @@ class PreguntaDeOpcionesTest {
     fun unValorSinRedaccionLlanaNoSePregunta() {
         // Sin texto llano para "alta" no hay como ofrecerle esa opcion al
         // tecnico sin jerga: el caracter no se pregunta y Forma se salta.
-        val engine = IdentificationEngine(tresEspecies())
-        val paso = assertIs<PasoInterrogatorio.Preguntar>(
-            siguientePaso(engine, Stage.POF, EstadoInterrogatorio(), null, reglas(listOf("alargada", "media"))),
+        // Todo "no se", para que gama (la de "alta") siga en juego al llegar
+        // a la forma: si la anal ya la hubiera sacado, preguntar la forma
+        // entre alfa y beta seria legitimo.
+        val r = interrogar(tresEspecies(), Stage.POF, reglas(listOf("alargada", "media")), emptyMap())
+        assertTrue(r.preguntas.none { it.fase == Fase.FORMA }, "preguntas: ${r.preguntas.map { it.clave }}")
+    }
+}
+
+/**
+ * Conteos de aletas que todavia se estan formando (flexion, o la pectoral
+ * en preflexion): el tecnico cuenta lo que hay y lo marca como parcial.
+ */
+class ConteoParcialTest {
+
+    private val pocos = especieSintetica("pocos", meristics = mapOf("Anal rays" to (8.0 to 10.0)))
+    private val muchos = especieSintetica("muchos", meristics = mapOf("Anal rays" to (20.0 to 24.0)))
+    private val engine = IdentificationEngine(atlasSintetico(pocos, muchos))
+
+    private fun candidato(id: String, obs: Observation) =
+        engine.rank(Stage.F, listOf(obs)).single { it.species.id == id }
+
+    @Test
+    fun unParcialSoloDescartaALaQueNoLlegaATenerTantos() {
+        // 12 radios contados en una anal a medio formar: puede ser "muchos"
+        // (le faltan por salir), no puede ser "pocos" (ya tiene de mas).
+        val parcial = Observation("Anal rays", value = 12.0, minimo = true)
+        assertEquals(listOf("Anal rays"), candidato("pocos", parcial).contradicting)
+        // A "muchos" no la contradice, pero tampoco cuenta a su favor: es un
+        // filtro, no evidencia.
+        assertEquals(0, candidato("muchos", parcial).evaluated)
+        // El mismo 12 como conteo completo descarta a las dos.
+        val completo = Observation("Anal rays", value = 12.0)
+        assertEquals(listOf("Anal rays"), candidato("muchos", completo).contradicting)
+    }
+
+    @Test
+    fun unParcialAguantaUnoDeMasComoCualquierConteo() {
+        // "pocos" llega a 10: 11 contados cabe en el error de conteo.
+        assertTrue(candidato("pocos", Observation("Anal rays", value = 11.0, minimo = true)).contradicting.isEmpty())
+        assertEquals(listOf("Anal rays"), candidato("pocos", Observation("Anal rays", value = 12.0, minimo = true)).contradicting)
+    }
+
+    @Test
+    fun ceroRadiosParcialEsNoSe() {
+        assertTrue(Observation("Pectoral", value = 0.0, minimo = true).isUnknown)
+        assertEquals(0, candidato("pocos", Observation("Anal rays", value = 0.0, minimo = true)).evaluated)
+        // Un 0 completo si es un dato (p.ej. "Anal spines" = 0).
+        assertTrue(!Observation("Anal spines", value = 0.0).isUnknown)
+    }
+
+    @Test
+    fun unParcialNoVaContraLaTablaDeFamilias() {
+        val anal = Pregunta(Fase.ALETAS, "Anal rays", TipoPregunta.ConteoAleta(ALETAS.first { it.id == "anal" }, true))
+        assertNull(
+            valorParaTabla(
+                anal,
+                listOf(Observation("Anal spines", value = 0.0, minimo = true), Observation("Anal rays", value = 12.0, minimo = true)),
+            ),
         )
-        assertEquals(Fase.MIOMEROS, paso.pregunta.fase)
+    }
+
+    @Test
+    fun enFlexionLaPreguntaDeAletaArrancaComoParcialYEnPostflexionNo() {
+        fun primera(stage: Stage) = assertIs<PasoInterrogatorio.Preguntar>(
+            siguientePaso(engine, stage, EstadoInterrogatorio(), ReglasInterrogatorio(PREGUNTABLES_PRUEBA)),
+        ).pregunta
+        assertEquals("Anal rays", primera(Stage.F).clave, "en flexion el primer filtro ya son los radios")
+        assertTrue(primera(Stage.F).admiteParcial)
+        assertTrue(primera(Stage.F).parcialPorDefecto)
+        assertTrue(primera(Stage.POF).admiteParcial)
+        assertTrue(!primera(Stage.POF).parcialPorDefecto)
+    }
+
+    @Test
+    fun enPreflexionSeOfreceLaPectoralSiSepara() {
+        // Mismos miomeros, distinta pectoral: en preflexion la pectoral es
+        // la unica aleta que se pregunta, despues de los miomeros.
+        val a = especieSintetica("a", meristics = mapOf("Pectoral" to (10.0 to 12.0), "Anal rays" to (8.0 to 9.0)),
+            diagnostic = mapOf(MIOMEROS_TOTALES to rango(30.0, 32.0)))
+        val b = especieSintetica("b", meristics = mapOf("Pectoral" to (20.0 to 22.0), "Anal rays" to (18.0 to 19.0)),
+            diagnostic = mapOf(MIOMEROS_TOTALES to rango(30.0, 32.0)))
+        val r = interrogar(
+            atlasSintetico(a, b), Stage.PRF, ReglasInterrogatorio(PREGUNTABLES_PRUEBA),
+            mapOf(MIOMEROS_TOTALES to 31.0, "Pectoral" to Parcial(15.0)),
+        )
+        assertEquals(listOf(MIOMEROS_TOTALES, "Pectoral", TALLA_ETAPA), r.preguntas.map { it.clave })
+        assertTrue(r.preguntas[1].parcialPorDefecto)
+        // 15 radios formandose: no puede ser "a" (maximo 12), si "b".
+        assertEquals("B sinteticus", r.identificacion.label)
     }
 }
 

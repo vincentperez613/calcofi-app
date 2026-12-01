@@ -142,12 +142,14 @@ class IntestinoTest {
     private val data = atlasSintetico(corta, larga, sinDato)
 
     @Test
-    fun seAbreLaFaseDeFormaConLasDosOpciones() {
-        val paso = assertIs<PasoInterrogatorio.Preguntar>(
-            siguientePaso(IdentificationEngine(data), Stage.PRF, EstadoInterrogatorio(), null, reglas),
-        )
-        assertEquals(Fase.FORMA, paso.pregunta.fase)
-        assertEquals(TipoPregunta.Opciones(listOf("short", "long")), paso.pregunta.tipo)
+    fun laFormaVaDespuesDeLaMeristicaConLasDosOpciones() {
+        // Preflexion: primero los miomeros (aca no separan: los tres tienen
+        // 24-26), despues la forma.
+        val r = interrogar(data, Stage.PRF, reglas, mapOf(MIOMEROS_TOTALES to 25.0))
+        assertEquals(listOf(MIOMEROS_TOTALES, "gut_length", TALLA_ETAPA), r.preguntas.map { it.clave })
+        val forma = r.preguntas[1]
+        assertEquals(Fase.FORMA, forma.fase)
+        assertEquals(TipoPregunta.Opciones(listOf("short", "long")), forma.tipo)
     }
 
     @Test

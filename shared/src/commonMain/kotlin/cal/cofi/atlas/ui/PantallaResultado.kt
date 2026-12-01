@@ -47,6 +47,7 @@ import cal.cofi.atlas.Identification
 import cal.cofi.atlas.IdentificationEngine
 import cal.cofi.atlas.NivelRiesgo
 import cal.cofi.atlas.Observation
+import cal.cofi.atlas.RegionPigmento
 import cal.cofi.atlas.Species
 import cal.cofi.atlas.Stage
 import cal.cofi.atlas.TaxonLevel
@@ -75,7 +76,8 @@ import org.jetbrains.compose.resources.decodeToImageBitmap
 fun PantallaResultado(
     data: AtlasData,
     stage: Stage,
-    tallaMm: Double,
+    /** La que se contesto al final del interrogatorio; null si no se midio. */
+    tallaMm: Double?,
     sesionId: String,
     mesColecta: Int?,
     zonaColecta: String?,
@@ -461,8 +463,28 @@ private fun Evidencia(c: Candidate, dimensiones: Dimensiones) {
                 fontSize = dimensiones.tamanoTextoBase,
             )
         }
-        if (c.supporting.isEmpty() && c.contradicting.isEmpty()) {
+        // Lo marcado que el texto del atlas no menciona: baja el puntaje pero
+        // no descarta (ver Candidate.unsupported).
+        if (c.unsupported.isNotEmpty()) {
+            Text(
+                "Not mentioned by the atlas for this stage: " + c.unsupported.joinToString("; ") { traducirCaracter(it) },
+                fontSize = dimensiones.tamanoTextoBase,
+            )
+        }
+        if (c.supporting.isEmpty() && c.contradicting.isEmpty() && c.unsupported.isEmpty()) {
             Text("No characters evaluated yet.", fontSize = dimensiones.tamanoTextoBase)
+        }
+        // Las regiones salen de leer este texto con patrones, sin revision
+        // humana: el tecnico tiene que poder ver lo que de verdad dice.
+        val pigmentoEvaluado = (c.supporting + c.contradicting + c.unsupported).any { RegionPigmento.deClave(it) != null }
+        if (pigmentoEvaluado) {
+            c.species.textoPigmento?.let {
+                Text(
+                    "Atlas pigmentation: $it",
+                    fontSize = dimensiones.tamanoTextoBase * 0.85f,
+                    fontStyle = FontStyle.Italic,
+                )
+            }
         }
     }
 }

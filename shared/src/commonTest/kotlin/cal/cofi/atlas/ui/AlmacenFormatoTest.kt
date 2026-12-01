@@ -77,6 +77,34 @@ class AlmacenFormatoTest {
     }
 
     @Test
+    fun unaSesionSinTallaYConConteoParcialSeGuardaYSeExporta() {
+        // La talla se pide al final: una sesion abandonada antes (o un
+        // ejemplar sin medir) no la trae. Y un conteo de aleta en formacion
+        // queda marcado sin ensuciar la columna numerica.
+        val sesion = SesionGuardada(
+            id = "f", fechaHoraIso = "2026-11-13T09:00:00", etapa = "F",
+            observaciones = listOf(
+                ObservacionGuardada("Anal rays", 12.0, minimo = true),
+                ObservacionGuardada("Dorsal rays", 15.0),
+            ),
+        )
+        val releida = decodificarSesiones(codificarSesiones(listOf(sesion))).single()
+        assertNull(releida.tallaMm)
+        assertTrue(releida.observaciones.first { it.character == "Anal rays" }.minimo)
+
+        val lineas = construirCsv(listOf(releida)).removePrefix("﻿").trimEnd().split("\r\n")
+        val encabezados = lineas[0].split(",")
+        val fila = lineas[1].split(",")
+        fun columna(nombre: String) = fila[encabezados.indexOf(nombre).also { assertTrue(it >= 0, "falta $nombre") }]
+        assertEquals("", columna("body_length_mm"))
+        assertEquals("12.0", columna("Anal rays"))
+        assertEquals("yes", columna("Anal rays_partial"))
+        assertTrue("Dorsal rays_partial" !in encabezados, "solo los que alguna vez fueron parciales")
+        // Una sesion vieja (sin el campo) carga como conteo completo.
+        assertTrue(decodificarSesiones(sesionVieja).single().observaciones.none { it.minimo })
+    }
+
+    @Test
     fun unaSesionViejaCargaSinCuantasCoincidencias() {
         assertNull(decodificarSesiones(sesionVieja).single().resultado!!.coincidencias)
     }

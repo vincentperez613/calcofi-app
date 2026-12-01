@@ -99,7 +99,7 @@ private fun TarjetaSesion(sesion: SesionGuardada, dimensiones: Dimensiones, onCl
         verticalArrangement = Arrangement.spacedBy(dimensiones.espaciado / 4),
     ) {
         Text(
-            "${sesion.fechaHoraIso} — ${nombreEtapaGuardada(sesion.etapa)}, BL ${sesion.tallaMm} mm",
+            "${sesion.fechaHoraIso} — ${nombreEtapaGuardada(sesion.etapa)}, ${textoTalla(sesion.tallaMm)}",
             fontSize = dimensiones.tamanoTextoBase,
             fontWeight = FontWeight.Bold,
         )
@@ -112,7 +112,7 @@ private fun TarjetaSesion(sesion: SesionGuardada, dimensiones: Dimensiones, onCl
 @Composable
 private fun DetalleSesion(sesion: SesionGuardada, dimensiones: Dimensiones, onVolver: () -> Unit) {
     TituloPantalla("Session ${sesion.fechaHoraIso}")
-    Text("Stage: ${nombreEtapaGuardada(sesion.etapa)} — BL: ${sesion.tallaMm} mm", fontSize = dimensiones.tamanoTextoBase)
+    Text("Stage: ${nombreEtapaGuardada(sesion.etapa)} — ${textoTalla(sesion.tallaMm)}", fontSize = dimensiones.tamanoTextoBase)
     Text(
         "Collection month: ${sesion.mesColecta?.let { nombreMes(it) } ?: "not recorded"} — " +
             "Locality: ${sesion.zonaColecta ?: "not recorded"}",
@@ -127,7 +127,7 @@ private fun DetalleSesion(sesion: SesionGuardada, dimensiones: Dimensiones, onVo
             val valorTexto = when {
                 obs.numeradorMm != null && obs.denominadorMm != null ->
                     "${obs.numeradorMm} / ${obs.denominadorMm} mm = ${obs.valor}%"
-                obs.valor != null -> obs.valor.toString()
+                obs.valor != null -> textoValorObservado(obs.valor, obs.minimo)
                 obs.categorico != null -> obs.categorico
                 else -> "unknown"
             }
@@ -197,6 +197,9 @@ internal fun resumenResultado(resultado: ResultadoGuardado): String {
     }
     return if (grupo != null) "$cuantas, $grupo" else cuantas
 }
+
+/** La talla ya no es obligatoria: una sesion sin medir (o sin terminar) lo dice. */
+private fun textoTalla(tallaMm: Double?): String = tallaMm?.let { "BL $it mm" } ?: "BL not measured"
 
 private fun nombreNivel(nivel: NivelRiesgo): String = when (nivel) {
     NivelRiesgo.BAJO -> "low"

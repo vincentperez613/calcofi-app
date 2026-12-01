@@ -86,7 +86,10 @@ fun filtroLamina(papel: Color, tinta: Color): ColorFilter = ColorFilter.colorMat
 // ------------------------------------------------------------ preferencia
 
 @Serializable
-private data class PreferenciasGuardadas(val modoOscuro: Boolean? = null)
+private data class PreferenciasGuardadas(
+    val modoOscuro: Boolean? = null,
+    val ayudaVisual: Boolean? = null,
+)
 
 private val jsonPreferencias = Json { ignoreUnknownKeys = true }
 
@@ -95,9 +98,19 @@ object Preferencias {
     /** El modo elegido, o null si nunca eligio: en ese caso manda el del sistema. */
     fun modoOscuro(): Boolean? = leer().modoOscuro
 
-    fun guardarModoOscuro(oscuro: Boolean) {
+    fun guardarModoOscuro(oscuro: Boolean) = escribir(leer().copy(modoOscuro = oscuro))
+
+    /**
+     * Si las preguntas muestran su diagrama de ayuda (AyudaVisual.kt). Por
+     * defecto si: quien ya no lo necesita lo oculta una vez y queda oculto.
+     */
+    fun mostrarAyudaVisual(): Boolean = leer().ayudaVisual ?: true
+
+    fun guardarAyudaVisual(mostrar: Boolean) = escribir(leer().copy(ayudaVisual = mostrar))
+
+    private fun escribir(preferencias: PreferenciasGuardadas) {
         AlmacenamientoPlataforma.escribirPreferencias(
-            jsonPreferencias.encodeToString(PreferenciasGuardadas.serializer(), leer().copy(modoOscuro = oscuro)),
+            jsonPreferencias.encodeToString(PreferenciasGuardadas.serializer(), preferencias),
         )
     }
 

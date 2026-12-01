@@ -51,6 +51,34 @@ private data class DiagnosticDto(
 @Serializable
 private data class SampleDto(val kind: String = "unknown", val n: Int = 0)
 
+/** pigmento.json (extract_pigment.py): por id de especie. */
+@Serializable
+private data class PigmentoDto(val especies: Map<String, PigmentoEspecieDto> = emptyMap())
+
+@Serializable
+private data class PigmentoEspecieDto(
+    val texto: String? = null,
+    val etapas: Map<String, PigmentoEtapaDto> = emptyMap(),
+)
+
+@Serializable
+private data class PigmentoEtapaDto(
+    val presentes: List<String> = emptyList(),
+    val ausentes: List<String> = emptyList(),
+    val completo: Boolean = true,
+)
+
+/**
+ * Una region que la app no conoce (un pigmento.json mas nuevo) se ignora en
+ * vez de romper la carga. Una etapa que queda sin nada no se emite: sin
+ * entrada, el motor la trata como "sin dato".
+ */
+private fun PigmentoEtapaDto.toDomain(): PigmentoEtapa? {
+    val p = presentes.mapNotNull(RegionPigmento::deId).toSet()
+    val a = ausentes.mapNotNull(RegionPigmento::deId).toSet() - p
+    return if (p.isEmpty() && a.isEmpty()) null else PigmentoEtapa(p, a, completo)
+}
+
 @Serializable
 private data class FigureDto(
     val plate: String,
@@ -95,7 +123,15 @@ private fun LifeHistoryDto.toDomain(): LifeHistory? {
  * probar leyendo de disco en un test de JVM.
  */
 object AtlasLoader {
+    /**
+     * pigmento.json es opcional: un bundle sin el (o un [readFile] que no lo
+     * tiene, como algunos tests) da especies sin pigmento por region, y la
+     * pregunta de pigmento simplemente no aparece.
+     */
     fun parse(readFile: (String) -> String): AtlasData {
+        val pigmento = runCatching { readFile("data/pigmento.json") }.getOrNull()
+            ?.let { json.decodeFromString<PigmentoDto>(it).especies }
+            .orEmpty()
         val species = json.decodeFromString<List<SpeciesDto>>(readFile("data/species.json"))
             .map { d ->
                 Species(
@@ -119,6 +155,10 @@ object AtlasLoader {
                         .filterValues { it.size == 2 && (it[0] != null || it[1] != null) }
                         .mapValues { VentanaTalla(it.value[0], it.value[1]) },
                     errata = d.errata.filter { it.isNotBlank() },
+                    pigmento = pigmento[d.id]?.etapas.orEmpty()
+                        .mapNotNull { (etapa, p) -> p.toDomain()?.let { etapa to it } }
+                        .toMap(),
+                    textoPigmento = pigmento[d.id]?.texto?.takeIf { it.isNotBlank() },
                 )
             }
 

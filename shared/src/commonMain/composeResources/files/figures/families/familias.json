@@ -2353,5 +2353,20 @@
    2876
   ],
   "n_manchas": 1
+ },
+ {
+  "family": "Incertae Sedis",
+  "file": "Incertae_Sedis.webp",
+  "pdf_page": 155,
+  "printed_page": 143,
+  "row": null,
+  "col": null,
+  "bbox": [
+   276,
+   568,
+   2328,
+   1497
+  ],
+  "n_manchas": 1
  }
 ]
